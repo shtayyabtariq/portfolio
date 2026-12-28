@@ -166,7 +166,10 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
+    // SPA mode: no per-route SSR. Start prerenders a static shell (/_shell)
+    // and the client hydrates + routes. Keeps the Nitro/Vercel/PWA build
+    // contracts intact; only server-rendering of route content is disabled.
+    tanstackStart({ spa: { enabled: true } }),
     ...(command === "build" || isPreview
       ? [
           nitro({

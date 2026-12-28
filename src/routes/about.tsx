@@ -14,10 +14,22 @@ function AboutPage() {
     <Shell>
       <section className="page frame">
         <h1>An engineer who starts with the problem</h1>
-        <div className="prose">
-          {about.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-          ))}
+        <div className="about-head">
+          <div className="prose">
+            {about.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+          </div>
+          <img
+            className="headshot"
+            src={profile.headshot}
+            alt={`${profile.fullName}, ${profile.title}`}
+            loading="lazy"
+            onError={(event) => {
+              // Hide gracefully until a real photo is dropped at profile.headshot.
+              event.currentTarget.style.display = "none";
+            }}
+          />
         </div>
 
         <h2 className="sub">What you can expect</h2>

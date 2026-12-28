@@ -5,24 +5,59 @@
   --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
 }
 
+/*
+ * Design tokens — three layers.
+ * Primitives (raw values) resolve into semantic tokens per theme; component
+ * styles below only ever read the semantic names. Dark is the default theme.
+ */
 :root {
+  /* Navy surfaces */
   --bg: #0f1b31;
   --panel: #172743;
+  --panel-2: #1f3356;
   --line: #34486b;
+  /* Ink */
   --text: #f2f5fa;
   --text-2: #b9c5d8;
+  --text-3: #8a9ab4;
+  /* Brass accent */
   --brass: #dcb378;
+  --brass-hover: #e6c48f;
   --on-brass: #14213a;
+  /* Signal */
+  --positive: #4ade80;
+  /* Radius scale */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  /* Spacing scale (marketing density) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  /* Elevation — faint on navy, carried mostly by the border */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 :root[data-theme="light"] {
   --bg: #eff3f8;
   --panel: #ffffff;
+  --panel-2: #e4ebf4;
   --line: #bccadd;
   --text: #14213a;
   --text-2: #465672;
-  --brass: #855413;
+  --text-3: #5c6a82;
+  /* Punchier brass so the metallic identity survives in light mode (AA on bg + white) */
+  --brass: #926119;
+  --brass-hover: #7d540f;
   --on-brass: #ffffff;
+  --positive: #15803d;
+  --shadow-card: 0 1px 2px rgba(20, 33, 58, 0.06), 0 12px 28px -14px rgba(20, 33, 58, 0.18);
   color-scheme: light;
 }
 
@@ -30,6 +65,17 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
   body {
     background: var(--bg);
@@ -386,29 +432,221 @@
   margin-left: 1.9rem;
 }
 
-/* Numbers */
+/* Numbers — carded so the strongest proof reads at a glance */
 .proof {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.75rem 1.5rem;
-  margin-top: 4rem;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
 }
 .proof div {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
+  gap: 0.4rem;
+  padding: var(--space-6) var(--space-6) 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
 }
 .proof dd {
-  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
   font-weight: 650;
   font-stretch: 112%;
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.1;
+  color: var(--brass);
 }
 .proof dt {
   color: var(--text-2);
   font-size: 0.95rem;
   line-height: 1.45;
+}
+
+/* Availability badge */
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2rem;
+  margin-bottom: 1.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--positive) 45%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--positive) 12%, transparent);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.availability::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--positive);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--positive) 22%, transparent);
+}
+
+/* Logo wall — social proof. Renders supplied images, else styled wordmarks. */
+.logos {
+  margin-top: var(--space-12);
+}
+.logos-label {
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.logos-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  margin-top: var(--space-4);
+}
+.logos-row img {
+  height: 1.7rem;
+  width: auto;
+  opacity: 0.8;
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+.logos-row a:hover img {
+  opacity: 1;
+}
+.logos-row .wordmark {
+  color: var(--text-2);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+/* Chip — formalizes the old inline "Team project" tag */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.chip-live {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--positive) 50%, var(--line));
+}
+.chip-live::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--positive);
+}
+.specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.specialties .chip {
+  font-size: 0.85rem;
+}
+.hero-text .logos {
+  margin-top: 2.25rem;
+}
+.skills-panel {
+  align-self: start;
+  padding: 1.75rem;
+  border-radius: var(--r-md);
+  background: var(--panel);
+}
+.skills-panel h2 {
+  font-size: 1.25rem;
+}
+.skill-groups {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.4rem;
+}
+.skill-group h3 {
+  color: var(--text-3);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.skill-group .specialties {
+  margin-top: 0.65rem;
+}
+
+/* About headshot */
+.about-head {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+.headshot {
+  width: 100%;
+  max-width: 16rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+}
+
+/* AI engineering spotlight */
+.ai-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+.ai-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  height: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.ai-card:hover {
+  border-color: color-mix(in srgb, var(--brass) 55%, var(--line));
+}
+.ai-card h3 {
+  font-size: 1.2rem;
+}
+.ai-card p {
+  flex: 1;
+  color: var(--text-2);
+  font-size: 0.98rem;
+}
+.ai-card .cs {
+  margin-top: 0.25rem;
+  color: var(--brass);
+  font-weight: 550;
+}
+.ai-card:hover .cs {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.ai-cert {
+  margin-top: var(--space-6);
 }
 
 /* Skills and principles */
@@ -469,9 +707,11 @@
 .row-side {
   font-size: 0.95rem;
 }
-.tag {
-  display: block;
-  color: var(--text);
+.row-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
 .row-link:hover h3 {
   text-decoration: underline;
@@ -664,6 +904,9 @@
 .direct ul {
   margin-block: 0.5rem 0.75rem;
 }
+.draft-fallback {
+  margin-top: 0.9rem;
+}
 
 @media (max-width: 859px) {
   .desk-only {
@@ -692,6 +935,9 @@
   .case-body {
     grid-template-columns: 1fr 1fr;
   }
+  .ai-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .row {
     grid-template-columns: 12rem 1fr;
   }
@@ -708,17 +954,21 @@
     display: none;
   }
   .proof {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
   .facts {
     grid-template-columns: 1fr 1fr 1.4fr;
   }
   .contact {
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1fr 1.3fr;
   }
   .lead,
   .case-map {
     padding: 2.25rem;
+  }
+  .about-head {
+    grid-template-columns: 1fr 16rem;
+    gap: var(--space-16);
   }
   .journey {
     grid-template-columns: repeat(5, 1fr);
@@ -790,6 +1040,26 @@
 @keyframes draw {
   from {
     transform: scaleY(0);
+  }
+}
+/*
+ * Scroll reveal — progressive enhancement only. The initial opacity:0 is set
+ * exclusively inside @supports + no-preference, so any browser that lacks
+ * animation-timeline (or has reduced motion on) always renders content fully.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {

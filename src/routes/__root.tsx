@@ -6,6 +6,21 @@ import appCss from "../styles.css?url";
 
 const themeBoot = `var r=document.documentElement,t;try{t=localStorage.getItem("tt-theme")}catch(e){}r.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"`;
 
+// Person schema — cheap SEO/knowledge-graph signal for a name-based consulting site.
+const personLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.fullName,
+  jobTitle: profile.title,
+  email: `mailto:${profile.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lahore",
+    addressCountry: "PK",
+  },
+  sameAs: [profile.linkedin, profile.github],
+});
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -31,6 +46,7 @@ export const Route = createRootRoute({
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personLd }} />
       </head>
       <body>
         <PreviewHostBridge />

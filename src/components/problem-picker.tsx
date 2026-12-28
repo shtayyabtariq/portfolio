@@ -6,6 +6,7 @@ import { problems, projectBySlug } from "@/data/profile";
 export function ProblemPicker() {
   const [slug, setSlug] = useState(problems[0].slug);
   const project = projectBySlug(slug);
+  const selected = problems.find((item) => item.slug === slug);
 
   return (
     <div className="picker">
@@ -22,8 +23,12 @@ export function ProblemPicker() {
           </button>
         ))}
       </div>
+      {/* Concise announcement only — the full map re-reading on every tap was noise. */}
+      <p className="sr-only" role="status">
+        {selected ? `Showing how this was solved: ${selected.ask}` : ""}
+      </p>
       {project?.flow ? (
-        <div className="picker-answer" aria-live="polite">
+        <div className="picker-answer">
           <p className="picker-lead">
             {project.team ? "How our team solved it" : "How I solved it"}
           </p>

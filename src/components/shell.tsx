@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Mark } from "@/components/marks";
@@ -8,18 +8,31 @@ import { profile } from "@/data/profile";
 const links = [
   { to: "/", label: "Home" },
   { to: "/projects", label: "Work" },
+  // Anchor to the homepage AI-engineering section (works from any page).
+  { to: "/", hash: "ai", label: "AI" },
   { to: "/experience", label: "Experience" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
+/**
+ * Active-state rules for the nav. Hash links (AI) highlight only at their hash;
+ * Home highlights only at exact "/" with no hash; everything else uses the
+ * default fuzzy match so sub-routes (e.g. /projects/$slug) keep "Work" lit.
+ */
+function activeOptionsFor(to: string, hash?: string) {
+  if (hash) return { includeHash: true } as const;
+  if (to === "/") return { exact: true, includeHash: true } as const;
+  return undefined;
+}
+
 export function Shell({ children }: { children: React.ReactNode }) {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
   const [solid, setSolid] = useState(false);
   const last = useRef(0);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -39,6 +52,27 @@ export function Shell({ children }: { children: React.ReactNode }) {
       if (event.key === "Escape") {
         setOpen(false);
         menuButton.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const header = headerRef.current;
+      if (!header) return;
+      // Trap Tab within the header while the mobile menu is open. offsetParent
+      // filters out display:none items (the desktop-only links/icons).
+      const focusable = Array.from(
+        header.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const activeLast = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        activeLast.focus();
+      } else if (!event.shiftKey && document.activeElement === activeLast) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -51,6 +85,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header
+        ref={headerRef}
         className={`nav ${solid || open ? "is-solid" : ""} ${away && !open ? "is-away" : ""} ${open ? "is-open" : ""}`}
       >
         <div className="frame nav-row">
@@ -59,9 +94,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="nav-links" aria-label="Primary">
             {links.map((link) => {
-              const active = link.to === "/" ? pathname === "/" : pathname.startsWith(link.to);
+              const hash = "hash" in link ? link.hash : undefined;
               return (
-                <Link key={link.to} to={link.to} aria-current={active ? "page" : undefined}>
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  hash={hash}
+                  activeOptions={activeOptionsFor(link.to, hash)}
+                >
                   {link.label}
                 </Link>
               );
@@ -106,12 +146,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
         {open ? (
           <nav id="mobile-nav" className="nav-mobile" aria-label="Mobile">
             {links.map((link) => {
-              const active = link.to === "/" ? pathname === "/" : pathname.startsWith(link.to);
+              const hash = "hash" in link ? link.hash : undefined;
               return (
                 <Link
-                  key={link.to}
+                  key={link.label}
                   to={link.to}
-                  aria-current={active ? "page" : undefined}
+                  hash={hash}
+                  activeOptions={activeOptionsFor(link.to, hash)}
                   onClick={() => setOpen(false)}
                 >
                   <Mark name={link.label} size={18} />

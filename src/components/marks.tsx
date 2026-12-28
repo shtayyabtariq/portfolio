@@ -1,8 +1,17 @@
-import { Briefcase, FolderKanban, House, type LucideIcon, Mail, UserRound } from "lucide-react";
+import {
+  Briefcase,
+  FolderKanban,
+  House,
+  type LucideIcon,
+  Mail,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
 
 const byName: Record<string, LucideIcon> = {
   Home: House,
   Work: FolderKanban,
+  AI: Sparkles,
   Experience: Briefcase,
   About: UserRound,
   Contact: Mail,

@@ -41,6 +41,13 @@ export const profile = {
     { name: "MS Computer Science, award pending", from: "University of the Punjab (PUCIT)" },
     { name: "BS Computer Science, 2017", from: "University of the Punjab (PUCIT)" },
   ],
+  /** Shown in the availability badge. Set to "" to hide the badge. */
+  availability: "Available for new work",
+  /**
+   * Headshot for the About page. Drop a square image at this public path
+   * (e.g. public/portrait.jpg). If the file is missing it is hidden gracefully.
+   */
+  headshot: "/portrait.jpg",
   headline: "I work with your team, find the real problem, and ship the system that fixes it.",
   intro:
     "I’m Tayyab Tariq, a Forward Deployed Engineer with nine years in production software. I build the application, data, integrations and AI a problem needs, then get it running in the tools your team already uses.",
@@ -52,12 +59,68 @@ export const profile = {
     "Tell me what is slow, broken or missing. A few lines are enough to start, and you don’t need a finished specification.",
 };
 
+/** Skills shown in the hero panel, grouped by category. */
+export const skillGroups = [
+  { label: "AI engineering", skills: ["Agentic AI", "LLM apps & RAG", "Document AI"] },
+  { label: "Cloud & DevOps", skills: ["Cloud computing", "DevOps", "CI/CD", "Microservices", "Scaling"] },
+  { label: "Data & backend", skills: ["Data & search", "Caching", "APIs & integrations"] },
+  { label: "Product & delivery", skills: ["Full-stack delivery", "Automation & CRM"] },
+  { label: "Security", skills: ["Cyber security", "Auth & SSO"] },
+];
+
 export const stats = [
-  { value: "9 years", label: "Building production software" },
+  { value: "9 years", label: "Across production software — front end, data and AI" },
   { value: "5 engineers", label: "Led on a Microsoft engagement, through Lumovy" },
   { value: "~10M", label: "Link records made searchable" },
-  { value: "~1,500", label: "Orders a day through an automated fulfillment system" },
+  { value: "~500K", label: "Analytics records recovered with an on-demand Spark job" },
+  { value: "~1,500/day", label: "Orders run through an automated fulfillment system" },
+  { value: "46 engineers", label: "Ship on a deployment pipeline I built and maintain" },
 ];
+
+/**
+ * Logo wall — real engagements, ordered by recognizability. Each renders as a
+ * styled wordmark by default. To use a real logo, drop the file in
+ * public/logos/ and set `src` (e.g. "/logos/microsoft.svg"); `name` stays as
+ * the alt text. Keep this list honest — only teams actually delivered for.
+ */
+export const clients: { name: string; src?: string; note?: string }[] = [
+  { name: "Microsoft", note: "through Lumovy" },
+  { name: "Solutions Loft" },
+  { name: "Octacer" },
+  { name: "Tekyard Medical" },
+  { name: "Metadort" },
+];
+
+/**
+ * The AI-engineering spotlight — the differentiating specialty, pulled to the
+ * top of the homepage. Items link to their full case studies.
+ */
+export const aiEngineering = {
+  title: "AI engineering, built to be trusted",
+  intro:
+    "I design AI systems that know their limits. They cite their sources, hand off to a person when unsure, and get checked before anything ships.",
+  cert: "Microsoft Certified: Azure AI Engineer (AI-103) and Azure AI Fundamentals (AI-900).",
+  items: [
+    {
+      slug: "pull-request-reviewer",
+      title: "An AI code reviewer",
+      note: "Confirms each finding against the real diff before it posts a comment. The merge stays with a person.",
+      status: "Deployed",
+    },
+    {
+      slug: "bilingual-retail-assistant",
+      title: "A bilingual WhatsApp assistant",
+      note: "Helps shoppers in Arabic and English, and routes complaints and refunds to staff.",
+      status: "Live",
+    },
+    {
+      slug: "application-document-checks",
+      title: "Document AI with a human backstop",
+      note: "Checks uploads live across five fields and four document types, then defers to a reviewer when unsure.",
+      status: "Live",
+    },
+  ],
+};
 
 export const keySkills = [
   {
