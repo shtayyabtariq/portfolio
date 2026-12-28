@@ -46,6 +46,37 @@ export const stats = [
   { value: "~1,500", label: "Orders a day through an automated fulfillment system" },
 ];
 
+export const keySkills = [
+  {
+    title: "Scalable products",
+    description:
+      "I take a product from first version to one that holds up as data, users and teams grow: search, caching, APIs and staged releases.",
+    proof: "About ten million link records, searchable",
+    slug: "enterprise-short-links",
+  },
+  {
+    title: "AI Dev Factory",
+    description:
+      "I set up AI agents inside a team’s development process to plan, write, review and test code, with checks at each step and a person approving the merge.",
+    proof: "An AI code reviewer, built and deployed",
+    slug: "pull-request-reviewer",
+  },
+  {
+    title: "AI assistants and automation",
+    description:
+      "I turn manual work into assistants and workflows connected to your CRM, payments, documents and messaging, with a handoff to staff when needed.",
+    proof: "A WhatsApp assistant in Arabic and English",
+    slug: "bilingual-retail-assistant",
+  },
+  {
+    title: "Customer-facing delivery",
+    description:
+      "I work with the people who have the problem, turn it into a clear plan, and lead the work through release and production support.",
+    proof: "A vehicle damage platform, built with client stakeholders",
+    slug: "automotive-saas",
+  },
+];
+
 export const steps = [
   {
     title: "Discover",

@@ -8,6 +8,7 @@ import {
   engagements,
   experience,
   featuredProjects,
+  keySkills,
   profile,
   stats,
   steps,
@@ -52,6 +53,31 @@ function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="section flush" aria-labelledby="key-skills-title">
+        <div className="frame">
+          <h2 id="key-skills-title" className="display text-4xl">
+            Four things I do best
+          </h2>
+          <div className="align-grid two mt-8">
+            {keySkills.map((item) => (
+              <Link
+                key={item.title}
+                to="/projects/$slug"
+                params={{ slug: item.slug }}
+                className="align-card"
+              >
+                <IconTile name={item.title} />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="more skill-proof">
+                  {item.proof} <ArrowUpRight size={14} aria-hidden />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

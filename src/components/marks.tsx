@@ -1,4 +1,5 @@
 import {
+  Bot,
   Briefcase,
   Cloud,
   Database,
@@ -7,6 +8,7 @@ import {
   GitPullRequest,
   House,
   Inbox,
+  Layers,
   type LucideIcon,
   Mail,
   MessageSquare,
@@ -34,6 +36,10 @@ const byName: Record<string, LucideIcon> = {
   "Technical leadership": Users,
   "Developer tools": GitPullRequest,
   Integrations: Plug,
+  "Scalable products": Layers,
+  "AI Dev Factory": Bot,
+  "AI assistants and automation": Workflow,
+  "Customer-facing delivery": Users,
 };
 
 export function Mark({ name, size = 18 }: { name: string; size?: number }) {

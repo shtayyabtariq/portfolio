@@ -1345,3 +1345,10 @@
     grid-template-columns: repeat(5, 1fr);
   }
 }
+.skill-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cool);
+  font-size: 0.9rem;
+}
