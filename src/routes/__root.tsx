@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { profile } from "@/data/profile";
 import appCss from "../styles.css?url";
 
 const themeBoot = `try{var t=localStorage.getItem("tt-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
@@ -10,11 +11,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tayyab Tariq — Contractor and Consultant" },
+      { title: "Tayyab Tariq — Forward Deployed Engineer" },
       {
         name: "description",
-        content:
-          "Tayyab Tariq is available as a contractor or a consultant. Full-stack delivery and AI-based development.",
+        content: profile.metaDescription,
       },
       { name: "theme-color", content: "#0e1422" },
     ],

@@ -209,7 +209,8 @@ export function readGrokProjectId() {
 
 export function readGrokExtensionsEnabled() {
   const fromProcess = typeof process !== "undefined" ? process.env?.VITE_GROK_EXTENSIONS : "";
-  return String(fromProcess ?? "").trim() !== "0";
+  // Off by default: this is a personal portfolio. Set VITE_GROK_EXTENSIONS=1 to turn it on.
+  return String(fromProcess ?? "").trim() === "1";
 }
 
 export function readXCreator() {

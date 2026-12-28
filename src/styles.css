@@ -1246,3 +1246,102 @@
 }
 
 
+
+/* Page layout: clears the fixed header. */
+#content {
+  padding-top: 4rem;
+}
+.section.flush {
+  padding-top: 0;
+}
+.section.hero {
+  padding-top: 3.5rem;
+}
+.hero-title {
+  max-width: 22ch;
+  margin-top: 1rem;
+  font-size: clamp(2.3rem, 5.4vw, 3.9rem);
+}
+.hero-lede {
+  margin-top: 1.25rem;
+}
+.hero-note {
+  margin-top: 1rem;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+.hero .stat-row {
+  margin-top: 2.5rem;
+}
+.hero .stat-row div {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-height: 0;
+}
+.hero .stat-row dd {
+  margin: 0 0 0.5rem;
+  font-size: 1.55rem;
+}
+.mark,
+.talk {
+  white-space: nowrap;
+}
+.step-row {
+  display: grid;
+  gap: 1.25rem;
+}
+.step-row li {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1rem;
+}
+.step-row h3 {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.step-row p {
+  margin-top: 0.4rem;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.points {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  color: var(--text-2);
+}
+.points li::marker {
+  color: var(--cool);
+}
+.align-card .tool-line {
+  margin-top: auto;
+  color: var(--text-3);
+  font-size: 0.85rem;
+}
+.role .when {
+  padding-top: 0.35rem;
+}
+.role-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.role-name {
+  color: var(--cool);
+}
+.more-row h3 svg {
+  display: inline;
+  color: var(--text-3);
+}
+.more-row:hover h3 {
+  color: var(--cool);
+}
+@media (min-width: 1020px) {
+  .step-row {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

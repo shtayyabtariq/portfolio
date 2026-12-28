@@ -19,6 +19,9 @@ import {
 } from "./grok-pwa-shared.mjs";
 import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
+// The builder script is off by default on this site; these tests cover the enabled path.
+process.env.VITE_GROK_EXTENSIONS ??= "1";
+
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("injects before </head>", () => {

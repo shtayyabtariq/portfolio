@@ -4,12 +4,12 @@ import { Github, Linkedin, Menu, MessageCircle, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Mark } from "@/components/marks";
 import { ScrollProgress } from "@/components/motion";
-import { profile, stack } from "@/data/profile";
+import { profile } from "@/data/profile";
 
 const links = [
-  { to: "/", label: "Intro" },
+  { to: "/", label: "Home" },
   { to: "/projects", label: "Work" },
-  { to: "/experience", label: "Record" },
+  { to: "/experience", label: "Experience" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -38,7 +38,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a href="#content" className="skip">
         Skip to content
       </a>
-      <header className={`nav ${solid || open ? "is-solid" : ""} ${away && !open ? "is-away" : ""} ${open ? "is-open" : ""}`}>
+      <header
+        className={`nav ${solid || open ? "is-solid" : ""} ${away && !open ? "is-away" : ""} ${open ? "is-open" : ""}`}
+      >
         <ScrollProgress />
         <div className="frame nav-row">
           <Link to="/" className="mark" onClick={() => setOpen(false)}>
@@ -57,7 +59,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </nav>
           <div className="nav-tools">
             <a
-              className="icon-btn"
+              className="icon-btn desk-only"
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -65,7 +67,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               <Linkedin size={18} aria-hidden />
             </a>
-            <a className="icon-btn desk-only" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a
+              className="icon-btn desk-only"
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
               <Github size={18} aria-hidden />
             </a>
             <Link to="/contact" className="talk" aria-label="Let's talk">
@@ -101,28 +109,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+            >
               LinkedIn
             </a>
           </nav>
         ) : null}
       </header>
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[0, 1].map((copy) => (
-            <p key={copy}>
-              {stack.map((item, index) => (
-                <span key={`${copy}-${index}`}>{item}</span>
-              ))}
-            </p>
-          ))}
-        </div>
-      </div>
       <main id="content">{children}</main>
       <footer className="foot">
         <div className="frame foot-row">
           <p>
-            {profile.fullName} · {profile.place}
+            {profile.fullName} · {profile.title} · {profile.place}
           </p>
           <p className="foot-links">
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
@@ -131,12 +133,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <a href={profile.github} target="_blank" rel="noreferrer">
               <Github size={16} aria-hidden /> GitHub
             </a>
-            <a href={profile.companyUrl} target="_blank" rel="noreferrer">
-              Octacer
-            </a>
-            <a href={`mailto:${profile.email}`}>
-              Email
-            </a>
+            <a href={`mailto:${profile.email}`}>Email</a>
           </p>
         </div>
       </footer>

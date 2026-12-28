@@ -3,11 +3,15 @@ export type Project = {
   title: string;
   category: string;
   role: string;
+  /** Team work is labelled as such on the card and in the case study. */
+  team: boolean;
   technologies: string[];
   summary: string;
-  challenge: string;
-  contribution: string;
-  outcome: string;
+  problem: string;
+  /** What made the problem harder than it looked. Featured cases only. */
+  insight?: string;
+  built: string[];
+  result: string;
   featured: boolean;
 };
 
@@ -15,427 +19,547 @@ export const profile = {
   name: "Tayyab Tariq",
   fullName: "Muhammad Tayyab Tariq",
   place: "Lahore, Pakistan",
-  role: "Contractor and consultant",
-  company: "Lumovy",
-  companyRole: "Non-FTE at Microsoft",
+  timezone: "UTC+5",
+  title: "Forward Deployed Engineer",
   email: "shtayyabtariq@gmail.com",
   phone: "+92 323 4900410",
   phoneHref: "tel:+923234900410",
   linkedin: "https://www.linkedin.com/in/tayyab-tariq/",
   github: "https://github.com/shtayyabtariq",
-  companyUrl: "https://octacer.com",
   education: "BS Computer Science, University of the Punjab (PUCIT), 2017",
   credential: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
-  headline: "Nine years of software that has to hold up after the demo.",
+  headline: "I work with your team, find the real problem, and ship the system that fixes it.",
   intro:
-    "I am a full-stack engineer. I take a product from the interface through the API, the data, and the release. The work is Microsoft .NET, React, and cloud systems, including AI that had to be tested against a real failure.",
-  primaryAction: "Request a contract or a consultancy",
-  secondaryAction: "View selected work",
+    "I’m Tayyab Tariq, a Forward Deployed Engineer with nine years in production software. I build the application, data, integrations and AI a problem needs, then get it running in the tools your team already uses.",
+  metaDescription:
+    "Tayyab Tariq is a Forward Deployed Engineer, available as a contractor or consultant. Software, data, integrations and AI, from the first conversation to production.",
+  primaryAction: "Discuss your project",
+  secondaryAction: "See the work",
   contact:
-    "I am available as a contractor or as a consultant. Write with the engagement, the stack, and the dates. I will confirm whether I can take it.",
+    "Tell me what is slow, broken or missing. A few lines are enough to start, and you don’t need a finished specification.",
 };
 
 export const stats = [
-  { value: "9 yrs", label: "Production software" },
-  { value: "Full stack", label: "Interface, API, data, release" },
-  { value: ".NET", label: "Web, desktop, and cloud" },
-  { value: "Azure", label: "Cloud and AI apps" },
+  { value: "9 years", label: "Building production software" },
+  { value: "5 engineers", label: "Led on a Microsoft engagement, through Lumovy" },
+  { value: "~10M", label: "Link records made searchable" },
+  { value: "~1,500", label: "Orders a day through an automated fulfillment system" },
 ];
 
-export const reel = [
+export const steps = [
   {
-    src: "/reel/platforms.jpg",
-    kicker: "Short links",
-    title: "Five engineers. About ten million short links.",
-  },
-  {
-    src: "/reel/product.jpg",
-    kicker: "Web releases",
-    title: "Pipelines and staged releases across four regions.",
-  },
-  {
-    src: "/reel/automation.jpg",
-    kicker: "Sales path",
-    title: "A booked call, a signed contract, and a payment in one record.",
-  },
-  {
-    src: "/reel/ai.jpg",
-    kicker: "Retail assistant",
-    title: "An Arabic and English assistant that can tell two kinds of order apart.",
-  },
-  {
-    src: "/reel/stories.jpg",
-    kicker: "Document checks",
-    title: "The wrong file is caught while the form is still open.",
-  },
-  {
-    src: "/reel/games.jpg",
-    kicker: "Marketplace orders",
-    title: "About 1,500 marketplace orders a day, into fulfillment and back.",
-  },
-];
-
-export const expertise = [
-  {
-    title: "Full stack",
+    title: "Discover",
     description:
-      "Contract work on the short-link platform (.NET, React, Azure), rental reservations, property installment plans, and the administration side of a vehicle-damage product.",
+      "I follow the work as it happens today and find where it breaks, before proposing a tool.",
   },
   {
-    title: "AI engineering",
+    title: "Build",
     description:
-      "Consulting builds: a bilingual WhatsApp assistant, document checks on an application form, a pull-request reviewer, and Copilot workflows that refuse a source they cannot read.",
+      "I build the smallest version that solves the real case: an app, an API, a workflow or an assistant.",
   },
   {
-    title: "Delivery",
+    title: "Integrate",
     description:
-      "Led five engineers on the Microsoft engagement through Lumovy. Project Manager at Octacer. At SolutionsLoft, turned client requirements into sprint work and a release.",
+      "I connect it to the CRM, payments, documents and data your team already relies on.",
+  },
+  {
+    title: "Deploy",
+    description:
+      "I test it with realistic cases, plan for failures, and release it in controlled stages.",
+  },
+  {
+    title: "Hand over",
+    description:
+      "I support it in production and leave documentation, so your team can run it without me.",
   },
 ];
 
-export const aiEngineering = [
+export const capabilities = [
   {
-    title: "Bilingual retail assistant",
-    slug: "bilingual-retail-assistant",
-    description: "Arabic and English on WhatsApp. A test caught “help me order” being treated as “where is my order.”",
+    title: "Full-stack products",
+    description: "Customer-facing apps, admin panels and the APIs behind them.",
+    tools: ["C# / .NET", "React", "TypeScript", "Angular", "SQL Server"],
   },
   {
-    title: "Document checks",
-    slug: "application-document-checks",
-    description: "Five upload fields, four document types. A wrong or unreadable file is flagged in English and Arabic before submit.",
-  },
-  {
-    title: "Pull-request reviewer",
-    slug: "pull-request-reviewer",
-    description: "An AI comment is checked against the actual diff before it is posted. The merge decision stays with the reviewer.",
-  },
-  {
-    title: "Copilot source workflows",
-    slug: "copilot-source-workflows",
-    description: "Interview questions, job descriptions, and newsletters. If a SharePoint file is locked, the assistant says so instead of inventing a summary.",
-  },
-];
-
-export const hobbies = [
-  {
-    title: "Games",
-    image: "/reel/games.jpg",
-    description: "I started by shipping games. I still build small interactive scenes.",
-  },
-  {
-    title: "Visual stories",
-    image: "/reel/stories.jpg",
-    description: "Short sequences. The same discipline as a product: a start, a turn, and an end.",
-  },
-];
-
-export const services = [
-  {
-    title: "AI development setup",
+    title: "AI assistants and document AI",
     description:
-      "How the team writes, reviews, and ships with AI. The tools, the checks, and a named owner on every decision.",
+      "Assistants that answer from real sources, check documents, and pass to a person when they should.",
+    tools: ["OpenAI", "Copilot Studio", "Voiceflow", "OCR"],
   },
   {
-    title: "Product setup",
-    description: "The product around that setup. Screens, APIs, and a release the team can run.",
+    title: "Automation and CRM",
+    description:
+      "Sales, contracts, payments and onboarding joined into one process your team can follow.",
+    tools: ["n8n", "HubSpot", "GoHighLevel", "DocuSign", "Stripe"],
   },
   {
-    title: "Automation setup",
-    description: "CRM, payments, documents, or an assistant. One part of the build, not the whole offer.",
+    title: "Data and search",
+    description: "Search over large record sets, caching, and jobs that recover missing data.",
+    tools: ["Azure AI Search", "Redis", "Synapse / Spark", "Python", "Supabase"],
+  },
+  {
+    title: "Cloud and releases",
+    description: "Build pipelines, containers and staged rollouts with approvals.",
+    tools: ["Azure", "AWS", "AKS", "Docker", "Azure DevOps", "GitHub Actions"],
+  },
+  {
+    title: "Technical leadership",
+    description:
+      "Turning client requirements into planned work, then leading design, reviews and releases.",
+    tools: ["Discovery", "Sprint planning", "Code review", "Acceptance testing"],
+  },
+];
+
+export const engagements = [
+  {
+    title: "Contractor",
+    lead: "You have a team and need a senior engineer inside it.",
+    points: [
+      "I join your team, tools and release process",
+      "I take ownership of a product area, or lead the engineers on it",
+      "Best for ongoing product, platform or integration work",
+    ],
+  },
+  {
+    title: "Consultant",
+    lead: "You have a problem and need someone to own the solution.",
+    points: [
+      "We agree the problem, the scope and what “done” means",
+      "I build it, deploy it and hand it over with documentation",
+      "Best for a defined automation, AI assistant or internal tool",
+    ],
   },
 ];
 
 export const about = [
-  "Nine years of product work, from the first application I shipped to the platforms I work on now.",
-  "The line of work is the same throughout. A product has to be designed, built, released, and supported. The scope grew from a single application to a team, and from a feature to the delivery of the whole product.",
+  "I’m a software engineer who likes being close to the problem. The request that reaches an engineer is often a summary of the real issue, so I start with the people doing the work and how they do it today.",
+  "I began in 2017 with Unity and mobile apps. Since then I have worked on rental, commerce, property and automotive products, led a team of five on a Microsoft engagement, and built AI and automation systems around everyday business processes.",
+  "That range is why Forward Deployed Engineering suits me. Few customer problems are only a front-end, data or AI problem, and I can carry one across all of those layers.",
 ];
 
-export const aboutChapters = [
+export const principles = [
   {
-    years: "2017–2018",
-    title: "Applications",
-    text: "Metadort. Unity and mobile applications. These were the first complete products I shipped.",
+    title: "Understand before building",
+    text: "On a WhatsApp assistant, testing showed that “help me order” and “where is my order?” need opposite answers. Details like that decide whether people trust a system.",
   },
   {
-    years: "2018–2022",
-    title: "Operating products",
-    text: "Software engineer at Octacer, then independent work on commerce, property, and subscription systems. Each product had to carry a real transaction through to the record of it.",
+    title: "Keep a person in charge",
+    text: "When a document check is unsure, the file goes to a reviewer. When a request needs an individual decision, it goes to staff.",
   },
   {
-    years: "2022–2023",
-    title: "Senior engineering",
-    text: "Tekyard, then SolutionsLoft. Inventory and marketplace integration, then automotive SaaS and background services.",
+    title: "Make it traceable",
+    text: "Your team should be able to see what happened and why, whether that is a deal that moved stage or a finding in a report.",
   },
   {
-    years: "2023–present",
-    title: "Microsoft platforms",
-    text: "Contractor at Microsoft through Lumovy. Web releases and an enterprise short-link platform. I lead a team of five across APIs, search, analytics, and production support.",
-  },
-  {
-    years: "Current",
-    title: "Delivery and consulting",
-    text: "Project Manager at Octacer, on contract. I am open to the next engagement as a contractor on a team, or as a consultant for AI-based development and product delivery.",
+    title: "Leave it reusable",
+    text: "A campaign page built for one neighborhood became a setup the client could configure for the next.",
   },
 ];
 
-export const experience = [
+export type Role = {
+  period: string;
+  company: string;
+  role: string;
+  summary: string;
+  points: string[];
+  current?: boolean;
+};
+
+export const experience: Role[] = [
   {
-    period: "June 2023 — now",
-    summary: "Lumovy. Non-FTE at Microsoft. Enterprise link management and web platforms.",
+    period: "June 2023 – present",
+    company: "Microsoft, through Lumovy",
+    role: "Contract engineer and team lead",
+    summary: "Enterprise short-link platform and web release engineering.",
+    points: [
+      "Lead five engineers across design, planning, code review, releases and production support.",
+      "Built incremental indexing that makes about ten million link records searchable.",
+      "Built an on-demand Spark job that recovers missing analytics for selected dates.",
+      "Moved classic release pipelines to YAML and supported staged Kubernetes rollouts across four regions.",
+    ],
+    current: true,
   },
   {
-    period: "2026",
-    summary: "Project manager at Octacer. Delivery, and building the product.",
+    period: "2026 – present",
+    company: "Octacer",
+    role: "Project manager, contract",
+    summary: "Managing delivery while staying hands-on with the product.",
+    points: [],
+    current: true,
   },
   {
-    period: "2022–2023",
-    summary: "SolutionsLoft. Senior software engineer on automotive SaaS and background service tooling.",
+    period: "2022 – 2023",
+    company: "SolutionsLoft",
+    role: "Senior software engineer",
+    summary: "Vehicle damage assessment platform and background services.",
+    points: [
+      "Worked with client stakeholders to turn requirements into sprint work and releases.",
+      "Led web and API development, including the administration panel and single sign-on.",
+      "Organized training files for the machine learning engineers.",
+      "Supported acceptance testing, deployment and production issues.",
+    ],
   },
-  { period: "2022", summary: "Tekyard. Senior software engineer on inventory and marketplace integration." },
   {
-    period: "2021–2022",
-    summary: "Freelance software engineer working on commerce, property and subscription systems.",
+    period: "2022",
+    company: "Tekyard",
+    role: "Senior software engineer",
+    summary: "Inventory and marketplace integration.",
+    points: [],
   },
-  { period: "2018–2020", summary: "Octacer. Software engineer on rental systems and product features." },
-  { period: "2017–2018", summary: "Metadort. Unity and mobile application development." },
+  {
+    period: "2021 – 2022",
+    company: "Freelance",
+    role: "Software engineer",
+    summary: "Commerce, property and subscription systems.",
+    points: [
+      "Automated ordering and tracking between retail marketplaces and wholesale suppliers, at about 1,500 orders a day.",
+    ],
+  },
+  {
+    period: "2018 – 2020",
+    company: "Octacer",
+    role: "Software engineer",
+    summary: "Rental platform and product features.",
+    points: [
+      "Built scheduled rate updates, seasonal pricing and the staff admin panel.",
+      "Helped build guest checkout, identity checks and reservation tracking.",
+    ],
+  },
+  {
+    period: "2017 – 2018",
+    company: "Metadort",
+    role: "Unity and mobile developer",
+    summary: "Games and mobile applications, and the first complete products I shipped.",
+    points: [],
+  },
 ];
 
 export const projects: Project[] = [
   {
     slug: "coaching-sales-automation",
-    title: "From a booked call to a paying client",
-    category: "Business automation",
+    title: "One record from booked call to paying client",
+    category: "Automation and CRM",
     role: "Automation engineer",
-    technologies: ["HubSpot", "n8n Cloud", "DocuSign", "Stripe", "Gmail", "Node.js", "Playwright"],
+    team: false,
+    technologies: ["HubSpot", "n8n", "DocuSign", "Stripe", "Node.js", "Playwright"],
     summary:
-      "I connected a coaching firm’s sales process to contracts, billing and onboarding. The team could follow a client from a booked meeting through the next steps in one deal record.",
-    challenge:
-      "A meeting, a signed agreement and a payment are three different events. If the CRM treats them as interchangeable, a client can be welcomed too early or receive a second invoice. Discounts and installment plans make the handoffs harder to track.",
-    contribution:
-      "I used HubSpot as the central record and a main n8n workflow to route events to smaller workflows. Booking created a deal with duplicate checks. Program selection populated payment amounts while preserving negotiated discounts. DocuSign returned signature status, and Stripe events updated payment information. I also worked on Gmail notifications, onboarding and reporting.",
-    outcome:
-      "The team verified deal creation with a real booking and tested the amount rules against several program and discount combinations. The contract flow passed an end-to-end demonstration. Those checks made it possible to show which event caused each change to the deal.",
-    featured: true,
-  },
-  {
-    slug: "enterprise-short-links",
-    title: "Managing millions of short links",
-    category: "Cloud engineering",
-    role: "Contract engineer and team lead",
-    technologies: ["C#", ".NET", "Azure AI Search", "Redis", "Azure Functions", "React", "TypeScript", "Synapse"],
-    summary:
-      "I led a five-person team working on an enterprise short-link service. My work covered how people find and manage links, what happens when a visitor follows one, and how the team investigates missing analytics.",
-    challenge:
-      "An editor needs to find a link, understand who owns it and make a change. A visitor needs to reach the destination quickly. Treating those two activities as the same database query would make both paths harder to maintain.",
-    contribution:
-      "I implemented incremental indexing for roughly ten million link records, including lookup by key and short name. I worked on Redis caching and database fallback for redirects. On the management side, I added daily tenant limits and worked across the API, React interface and documentation so users could claim ownership of a link. I also built an on-demand Python and Spark job in Azure Synapse to reconcile missing telemetry by date.",
-    outcome:
-      "Editors gained search and ownership controls. The team could recover selected dates of analytics through a repeatable job. I coordinated design, task planning, reviews and releases alongside the implementation.",
+      "Connected a coaching firm’s bookings, contracts, payments and onboarding, so the team can follow each client in a single HubSpot deal.",
+    problem:
+      "Bookings, contracts and payments lived in separate tools. The team had to piece together where each client stood, and discounts and installment plans made that harder.",
+    insight:
+      "A meeting, a signature and a payment are three different events. Treat them as one, and a client can be welcomed too early or invoiced twice.",
+    built: [
+      "HubSpot as the central record, with a main n8n workflow passing each event to a smaller one",
+      "Deals created from bookings, with duplicate checks",
+      "Payment amounts filled in from the chosen program, keeping negotiated discounts",
+      "DocuSign signature status and Stripe payment updates written back to the deal",
+      "Email notifications, onboarding steps and reporting",
+    ],
+    result:
+      "Deal creation was verified with a real booking, pricing rules were tested across program and discount combinations, and the contract flow passed end to end. The team can see which event caused each change to a deal.",
     featured: true,
   },
   {
     slug: "bilingual-retail-assistant",
-    title: "When “order” has two meanings",
-    category: "Conversational AI",
+    title: "A WhatsApp shopping assistant in Arabic and English",
+    category: "AI assistants",
     role: "AI engineer and workflow designer",
-    technologies: ["n8n", "WhatsApp Cloud API", "Voiceflow", "OpenAI", "Supabase", "Airtable", "ElevenLabs"],
+    team: false,
+    technologies: [
+      "WhatsApp Cloud API",
+      "OpenAI",
+      "n8n",
+      "Voiceflow",
+      "Supabase",
+      "Airtable",
+      "ElevenLabs",
+    ],
     summary:
-      "I built and tested an Arabic and English WhatsApp assistant for fragrance shoppers. One of the most useful tests came from a customer who wanted help placing an order and was asked for an order number.",
-    challenge:
-      "A shopper asking “Can you help me order?” needs help choosing or buying a product. A shopper asking “Where is my order?” already has one. Routing both messages by keyword sends the first person into the wrong conversation.",
-    contribution:
-      "I connected messaging, product retrieval and conversation memory keyed to the customer’s phone number. I worked on Saudi Arabic phrasing, response validation and handoff rules for complaints, refunds and service hours. I tested similar messages in both languages and checked whether claims about ingredients, availability and delivery had a source.",
-    outcome:
-      "Testing exposed a concrete routing error and gave the team a pair of regression cases. The deployed assistant combined product guidance with a path to staff for requests that needed an individual decision.",
+      "Built and deployed an assistant that helps fragrance shoppers choose products in Arabic or English, and passes sensitive requests to staff.",
+    problem:
+      "Shoppers message in two languages, for product advice, orders, complaints and refunds. Each needs a different answer, and some need a person.",
+    insight:
+      "“Can you help me order?” and “Where is my order?” share a keyword but need opposite responses. Testing caught the assistant asking a new shopper for an order number.",
+    built: [
+      "WhatsApp messaging connected to product search and per-customer conversation memory",
+      "Saudi Arabic phrasing and checks on each response",
+      "Handoff rules for complaints, refunds and service hours",
+      "Paired tests in both languages, including whether product claims had a source",
+    ],
+    result:
+      "The assistant was deployed with product guidance and a clear route to staff. The order mix-up became a permanent pair of test cases.",
+    featured: true,
+  },
+  {
+    slug: "enterprise-short-links",
+    title: "Search and ownership for about ten million links",
+    category: "Data and search",
+    role: "Contract engineer and team lead",
+    team: false,
+    technologies: [
+      "C#",
+      ".NET",
+      "React",
+      "TypeScript",
+      "Azure AI Search",
+      "Redis",
+      "Azure Functions",
+      "Synapse",
+    ],
+    summary:
+      "Led five engineers on an enterprise short-link platform, covering search, redirects, link ownership and recovery of missing analytics.",
+    problem:
+      "Editors needed to find a link, see who owned it and change it. Visitors needed the redirect to be fast. The team also needed a way to repair gaps in analytics.",
+    insight:
+      "Managing links and following them are different workloads. Serving both from the same database query would make each harder to maintain.",
+    built: [
+      "Incremental indexing for about ten million records, searchable by key and short name",
+      "Redis caching for redirects, with database fallback",
+      "Ownership claims and daily tenant limits, across the API and React interface",
+      "An on-demand Python and Spark job that repairs missing telemetry by date",
+    ],
+    result:
+      "Editors gained search and ownership controls, and the team can recover selected dates of analytics with a repeatable job. I also ran design, planning, reviews and releases.",
+    featured: true,
+  },
+  {
+    slug: "automotive-saas",
+    title: "The operations side of a vehicle damage platform",
+    category: "Full-stack products",
+    role: "Team lead and full-stack engineer",
+    team: false,
+    technologies: ["ASP.NET Core", "Angular", "SQL Server", "AWS", "S3"],
+    summary:
+      "Worked with client stakeholders to build the administration panel, single sign-on and file storage behind a damage assessment product.",
+    problem:
+      "Several organizations shared one platform. Estimators handled jobs, administrators managed orders and users, and machine learning engineers needed large sets of files.",
+    insight:
+      "These groups needed different views of the same work, so access and file organization mattered as much as the screens.",
+    built: [
+      "APIs and an Angular administration panel for orders and users",
+      "Single sign-on across the applications",
+      "File organization across S3 for machine learning training work",
+      "Sprint plans drawn from client requirements, plus acceptance testing and production support",
+    ],
+    result:
+      "Organizations could manage their own work, and the machine learning team had an organized source of training data.",
+    featured: true,
+  },
+  {
+    slug: "community-lead-capture",
+    title: "A lead funnel that can be reused in each neighborhood",
+    category: "Automation and CRM",
+    role: "GoHighLevel developer",
+    team: false,
+    technologies: ["GoHighLevel", "CRM workflows", "API testing"],
+    summary:
+      "Built a campaign page and CRM workflow for a home-services team, then made it configurable and launched it for a second neighborhood.",
+    problem:
+      "The team needed residents to choose services, enter an address and give consent, with each lead reaching the right community and sales team.",
+    insight:
+      "Copying a page also copies its hidden settings. A missed value could send new leads to the wrong campaign, phone number or team.",
+    built: [
+      "The campaign page and enquiry form",
+      "A workflow that tags the lead, sets its community, opens an opportunity and routes it by business hours",
+      "Settings for phone number, community, campaign tag and image, in place of fixed values",
+      "API tests of the full path",
+    ],
+    result:
+      "In the end-to-end test, a new enquiry appeared as a sales opportunity within five seconds. The same setup was then used for a second neighborhood.",
+    featured: true,
+  },
+  {
+    slug: "application-document-checks",
+    title: "Catching the wrong document before it is submitted",
+    category: "Document AI",
+    role: "Octacer team project",
+    team: true,
+    technologies: ["React", "TypeScript", "n8n", "OCR", "Azure", "Docker", "GitHub Actions"],
+    summary:
+      "Added live document checks to an application form for UAE farm owners, with feedback in English and Arabic while they fill it in.",
+    problem:
+      "Applicants upload identity cards, title deeds and powers of attorney. A wrong or blurred file could go unnoticed until a reviewer opened the application days later.",
+    insight:
+      "Strict automatic rejection would also block people with valid documents. The check had to help applicants without having the final say.",
+    built: [
+      "Text extraction and document-type checks on every upload",
+      "Rules and a language model to spot unreadable, mismatched or sample files",
+      "A clear reason, in English and Arabic, when a file fails",
+      "A route to manual review after repeated failures or a timeout",
+    ],
+    result:
+      "The checks went live across five upload fields and four document types. Reviewers can tell verified, overridden and skipped files apart.",
     featured: true,
   },
   {
     slug: "azure-release-engineering",
-    title: "Releasing shared web components across regions",
-    category: "Cloud engineering",
+    title: "Safer releases for shared web components",
+    category: "Cloud and releases",
     role: "Contract software and DevOps engineer",
-    technologies: ["Azure DevOps", "YAML", "Docker", "AKS", "PowerShell", "Azure Storage", ".NET Framework"],
+    team: false,
+    technologies: [
+      "Azure DevOps",
+      "YAML",
+      "Docker",
+      "AKS",
+      "PowerShell",
+      "Azure Storage",
+      ".NET Framework",
+    ],
     summary:
-      "I migrated classic build and release pipelines to YAML and supported staged Kubernetes deployments across four regions. I also worked on the shared header and footer used across web properties.",
-    challenge:
-      "A shared component can break several sites at once. Teams needed to know which source produced a release, which assets belonged together and when to move to the next region. Older build agents and dependencies created additional maintenance work.",
-    contribution:
-      "For Universal Header and Footer, I brought artifacts from several repositories into a Docker build, published JavaScript and CSS to Azure Storage and upgraded .NET Framework from 4.5.1 to 4.8.1. For Store Web, I migrated pipelines, configured build and release agent pools and worked on staged AKS rollouts with approvals. I also automated cluster and scale-set upgrades and integrated CodeQL and BinSkim checks.",
-    outcome:
-      "Teams could review pipeline changes alongside code, produce a consistent set of shared assets and control deployment by region. On the product side, I implemented market-specific pricing for Xbox pages.",
-    featured: false,
-  },
-  {
-    slug: "application-document-checks",
-    title: "Catching the wrong document during upload",
-    category: "Document AI",
-    role: "Octacer team case study",
-    technologies: ["React", "TypeScript", "n8n", "OCR", "Azure", "Docker", "GitHub Actions"],
-    summary:
-      "Our team added bilingual document checks to an application for UAE farm owners. Applicants could correct a misplaced or unreadable file while they were still filling out the form.",
-    challenge:
-      "The final step asked for documents such as an identity card, title deed or power of attorney. An invoice in the identity field might go unnoticed until a reviewer opened the application days later. A rigid automated rejection could also prevent someone with a valid document from applying.",
-    contribution:
-      "The form sent each upload for text extraction and checks against the expected document type. Rules and a language model helped identify unreadable images, mismatched documents and obvious samples. The form returned a reason in English and Arabic. After repeated unsuccessful attempts, applicants could continue with a review flag. A timeout also routed the file to manual review.",
-    outcome:
-      "The case study records a live implementation across five fields and four document types. Reviewers could distinguish verified, overridden and skipped checks. The recorded examples include an invoice, a blurred image, a misplaced document and a correct upload.",
+      "Moved classic pipelines to YAML and supported staged Kubernetes releases across four regions.",
+    problem:
+      "One shared component can break several sites at once. Teams needed to know what was in each release and when it was safe to move to the next region.",
+    built: [
+      "YAML pipelines, reviewed alongside the code",
+      "A Docker build that combines assets from several repositories and publishes them together",
+      "Staged AKS rollouts with approvals, and automated cluster upgrades",
+      "CodeQL and BinSkim security checks, and a .NET Framework upgrade from 4.5.1 to 4.8.1",
+    ],
+    result:
+      "Teams could review pipeline changes, ship a consistent set of assets and control each release by region.",
     featured: false,
   },
   {
     slug: "pull-request-reviewer",
-    title: "Checking AI comments against the actual code change",
+    title: "An AI code reviewer that checks its own comments",
     category: "Developer tools",
     role: "Internal project, built and deployed",
-    technologies: ["C#", ".NET 8", "GitHub Actions", "Claude Code", "JSON"],
+    team: false,
+    technologies: ["C#", ".NET 8", "GitHub Actions", "Claude Code"],
     summary:
-      "I built a shared pull-request reviewer that checks whether an AI-generated finding belongs to the proposed change before publishing a comment.",
-    challenge:
-      "Reviewers lose trust when an automated comment points to an unrelated line, repeats a finding or describes a different version of the code. A useful review bot needs to understand which revision it was asked to review.",
-    contribution:
-      "I centralized the review instructions and supported automatic and manual runs. The workflow checked out the intended revision and requested structured findings. The .NET application checked file paths and line references against the change before publishing inline comments, suggested fixes and a summary. Duplicate checks kept a repeated run from posting the same review again.",
-    outcome:
-      "Teams could apply a consistent review process across supported repositories. A developer could inspect the exact line and proposed fix in the pull request, with the merge decision left to the reviewer.",
-    featured: false,
-  },
-  {
-    slug: "community-lead-capture",
-    title: "Turning a neighborhood enquiry into a CRM opportunity",
-    category: "Business automation",
-    role: "GoHighLevel implementation",
-    technologies: ["GoHighLevel", "Funnels", "CRM workflows", "Custom fields", "API testing"],
-    summary:
-      "I built a reusable campaign page for a home-services team. A resident could choose services, enter an address and give consent. The sales team then received an opportunity tied to the right community.",
-    challenge:
-      "The first page worked for one neighborhood. Copying it without changing hidden values could attach new leads to the wrong campaign, use the wrong phone number or send a customer to the wrong team.",
-    contribution:
-      "I built and published the first page, connected the enquiry form and tested the automation through the API. The workflow applied five tags, set the community field, created a first-stage opportunity and triggered business-hours routing. I replaced fixed campaign values with settings for the phone number, community, campaign tag and service image, then used the setup for a second neighborhood.",
-    outcome:
-      "In the recorded end-to-end test, the opportunity appeared within five seconds. The second page showed that the underlying setup could be reused. This was a workflow test, separate from lead conversion or revenue performance.",
+      "Built a shared pull-request reviewer that confirms each AI finding against the real change before posting it.",
+    problem:
+      "Developers stop trusting an automated reviewer when it comments on unrelated lines, repeats itself or describes the wrong version of the code.",
+    built: [
+      "Shared review instructions, with automatic and manual runs",
+      "A .NET app that checks file paths and line references against the change",
+      "Inline comments, suggested fixes and a summary, without duplicates on repeat runs",
+    ],
+    result:
+      "Supported repositories share one review process, and the merge decision stays with a person.",
     featured: false,
   },
   {
     slug: "marketplace-fulfillment",
-    title: "Following an order into fulfillment and back",
-    category: "Commerce",
+    title: "Automated ordering between marketplaces and suppliers",
+    category: "Integrations",
     role: "Freelance software engineer",
-    technologies: ["REST APIs", "Order processing", "Marketplace integrations"],
-    summary:
-      "I automated order placement and tracking between retail marketplaces and wholesale suppliers. The system handled approximately 1,500 orders a day during the period recorded in my project history.",
-    challenge:
-      "The shopper purchased through a marketplace, but the supplier fulfilled the order elsewhere. A supplier confirmation alone left the original marketplace without the shipping information the customer expected.",
-    contribution:
-      "I connected the retail order flow to wholesale ordering and built the return path for tracking updates. The project connected marketplaces such as Walmart and Amazon with supplier sites including Sam’s Club and BJ’s. The important part of the integration was keeping the original order associated with its fulfillment information.",
-    outcome:
-      "Order placement and tracking updates could move between systems automatically. The daily figure describes the historical workload handled by the system. It does not estimate sales, profit or time saved.",
-    featured: false,
-  },
-  {
-    slug: "automotive-saas",
-    title: "Building the administration side of a damage assessment platform",
-    category: "SaaS",
-    role: "Team lead and full-stack engineer",
-    technologies: ["ASP.NET Core", "Angular", "SQL Server", "AWS", "S3"],
-    summary:
-      "I led development of web and API features for a vehicle damage assessment product. I worked with client stakeholders, application users and the team preparing data for machine learning.",
-    challenge:
-      "The platform served multiple organizations. An estimator needed to handle a job, an organization administrator needed to manage orders and users, and the engineering team needed to organize large sets of files for training work.",
-    contribution:
-      "I translated requirements into sprint deliverables, designed APIs and worked on the Angular administration panel. I implemented single sign-on across applications and organized files across S3 buckets for the machine learning engineers. I also supported acceptance testing, deployment and production issues.",
-    outcome:
-      "Organizations could manage their work through an administrative interface, and the machine learning team had an organized source of training data. The web, identity and storage work supported the broader estimation product.",
+    team: false,
+    technologies: ["REST APIs", "Marketplace integrations", "Order processing"],
+    summary: "Automated order placement and tracking for about 1,500 orders a day.",
+    problem:
+      "Shoppers bought on marketplaces such as Walmart and Amazon, while suppliers such as Sam’s Club and BJ’s fulfilled the orders. Tracking details had to find their way back.",
+    built: [
+      "Order placement from the marketplace to the wholesale supplier",
+      "Tracking updates returned to the original marketplace order",
+    ],
+    result: "Orders and tracking moved between systems automatically, at about 1,500 orders a day.",
     featured: false,
   },
   {
     slug: "rental-operations",
-    title: "Keeping rental rates and reservations in sync",
-    category: "Commerce",
+    title: "Rental rates, bookings and payments kept in sync",
+    category: "Full-stack products",
     role: "Developer and team lead",
+    team: false,
     technologies: ["ASP.NET Core", "SQL Server", "Jira", "Webhooks", "Stripe", "Nginx"],
     summary:
-      "I worked across the rental platform that staff used to maintain listings and the website guests used to search, pay and track a reservation. My work connected changing rates to the rest of the booking process.",
-    challenge:
-      "Property information came from multiple sources. Rates changed by season, enquiries could arrive through partner sites and some customers needed a separate quotation or payment link. Staff needed to keep those paths connected.",
-    contribution:
-      "I worked on scheduled rate synchronization, seasonal pricing and the admin panel. I moved long-running work into background tasks, integrated Jira for sales enquiries and helped build the customer-facing checkout, identity checks and reservation view. I led work on a separate booking flow for external enquiries and documented test cases with QA.",
-    outcome:
-      "The team could manage listings and rate changes, follow an enquiry in Jira and direct a customer to a quotation or booking page. Guests could review reservations and their status after checkout.",
+      "Worked across a rental platform, from staff rate management to guest checkout and reservation tracking.",
+    problem:
+      "Rates changed by season, property data came from several sources, and enquiries arrived through partner sites. Staff had to keep it all connected.",
+    built: [
+      "Scheduled rate updates, seasonal pricing and an admin panel",
+      "Guest checkout, identity checks and a reservation view",
+      "Sales enquiries sent to Jira, and a separate booking flow for external enquiries",
+    ],
+    result:
+      "Staff could manage listings and rates and follow each enquiry. Guests could pay and track their reservations.",
     featured: false,
   },
   {
     slug: "due-diligence-reports",
-    title: "Making every screening result traceable",
+    title: "Due diligence with a source behind every finding",
     category: "Document AI",
-    role: "Octacer team case study",
+    role: "Octacer team project",
+    team: true,
     technologies: ["Passport OCR", "Identity extraction", "Screening", "PDF reporting"],
     summary:
-      "Our team combined passport extraction, screening and report preparation into one review process for an Irish company-formation firm. An analyst could follow each finding back to its source before deciding how to proceed.",
-    challenge:
-      "Reviewers had to move between identity documents, public lists, court records and news reports. Even a plausible name match needed context. Copying findings into a document by hand made it hard to reconstruct what had been checked.",
-    contribution:
-      "The workflow extracted identity fields, checked the machine-readable zone and expiry, and grouped results for politically exposed persons, sanctions and litigation. Each finding included context and a source link. A case view summarized the results, and a reviewer could inspect the underlying material before approving and filing a PDF.",
-    outcome:
-      "The case study shows an analyst moving from a possible match to its source and then to a reviewable report. The key result was a record that could be checked again, with a person responsible for the final decision.",
+      "Combined passport checks, screening and reporting into one review process for an Irish company-formation firm.",
+    problem:
+      "Analysts moved between identity documents, public lists, court records and news, then copied findings by hand. It was hard to show later what had been checked.",
+    built: [
+      "Passport data extraction, with machine-readable zone and expiry checks",
+      "Screening results grouped by political exposure, sanctions and litigation",
+      "Context and a source link on each finding, with a PDF report for approval",
+    ],
+    result:
+      "An analyst can go from a possible match to its source and then to a finished report, and makes the final decision.",
     featured: false,
   },
   {
     slug: "copilot-source-workflows",
-    title: "What should an assistant do when a source is locked?",
-    category: "Enterprise AI",
-    role: "Team implementation and testing record",
-    technologies: ["Copilot Studio", "SharePoint", "Workflow automation", "Knowledge retrieval"],
+    title: "Copilot assistants that say when they can’t read a source",
+    category: "AI assistants",
+    role: "Team project",
+    team: true,
+    technologies: ["Copilot Studio", "SharePoint", "Workflow automation"],
     summary:
-      "Our team developed assistants for interview questions, job descriptions and newsletters. The newsletter assistant started with a practical question. Could it actually read the document the user wanted it to summarize?",
-    challenge:
-      "A user might provide a SharePoint file, a public page or a link behind a login. A polished draft based on unavailable material would be hard to distinguish from a genuine summary. Recruiters also needed to revise the output without restarting the task.",
-    contribution:
-      "The workflow separated file and web requests. A flow retrieved the file and extracted text, while the link path handled accessible pages and reported restrictions. Instructions, retrieved material and company context informed the draft. Related paths generated role-specific interview questions, editable job descriptions and company summaries.",
-    outcome:
-      "The team tested source handling, relevance, formatting and edits in the Copilot environment and recorded walkthroughs for client review. Users received a draft they could refine or an explanation of why a source could not be read.",
+      "Assistants for interview questions, job descriptions and newsletters, working from company files and web pages.",
+    problem:
+      "If an assistant can’t open a file, a polished but invented summary looks just like a real one.",
+    built: [
+      "Separate paths for SharePoint files and web links",
+      "A clear message when a source is restricted",
+      "Drafts that users can revise without starting again",
+    ],
+    result: "Users get a draft based on the source, or an explanation of why it could not be read.",
     featured: false,
   },
   {
     slug: "recruitment-copilot",
-    title: "From a résumé attachment to a recruiter’s questions",
-    category: "Enterprise AI",
+    title: "From résumé attachment to structured candidate profile",
+    category: "AI assistants",
     role: "Internal project, built and deployed",
-    technologies: ["n8n", "OpenAI", "PDF", "DOCX", "Structured extraction"],
+    team: false,
+    technologies: ["n8n", "OpenAI", "PDF and DOCX extraction"],
     summary:
-      "I built a workflow that turns PDF and Word résumés into structured candidate information. Recruiters could receive a notification, review a job-match signal and ask follow-up questions about the résumé.",
-    challenge:
-      "A résumé can put the same information in a table, a sidebar or a paragraph. Recruiters needed a consistent starting point for review while retaining the ability to inspect the original content.",
-    contribution:
-      "I connected document ingestion and text extraction to an OpenAI step in n8n. The workflow produced structured candidate data, passed it into job matching and notified recruiters. A conversational interface let a recruiter ask a question about the material instead of scanning the entire file again.",
-    outcome:
-      "The internal deployment connected intake, structured information, notifications and résumé questions. The matching signal served as an input to human review. I would evaluate extraction accuracy separately from the usefulness of the match score.",
+      "Turns PDF and Word résumés into structured data that recruiters can match to a job and ask questions about.",
+    problem:
+      "Every résumé is laid out differently, so recruiters had no consistent starting point for review.",
+    built: [
+      "Text extraction and structured candidate data, using OpenAI in n8n",
+      "Job matching and recruiter notifications",
+      "A chat interface for questions about a résumé",
+    ],
+    result:
+      "Intake, matching, notifications and résumé questions run as one internal workflow, with recruiters making the decisions.",
     featured: false,
   },
   {
     slug: "property-sales-management",
-    title: "Connecting a property enquiry to an installment plan",
-    category: "SaaS",
+    title: "Property sales, from first enquiry to final installment",
+    category: "Full-stack products",
     role: "Full-stack software engineer",
-    technologies: ["Angular", "Firebase", "Firestore", "ASP.NET Core", "SQL Server"],
+    team: false,
+    technologies: ["Angular", "Firebase", "ASP.NET Core", "SQL Server"],
     summary:
-      "I worked on linked sales and inventory systems for an apartment development. The work covered incoming leads, available units, customer payment plans, invoices and account reporting.",
-    challenge:
-      "A sales enquiry and a sold apartment describe different stages of the same relationship. Sales staff need to know who follows up next. Accounts staff need to know what was agreed, which installment is due and what has been paid.",
-    contribution:
-      "I worked on database design, application screens, testing and deployment support. The CRM connected Facebook enquiries to sales assignment, filters and daily follow-ups. The inventory and accounts work handled units, custom installments, transactions and invoices. Plans could span five or eight years, with reporting for balances and accounts.",
-    outcome:
-      "The project gave the team a way to track enquiries through sales activity and manage the financial schedule of a sold unit. A contract-specific plan could drive the invoices that followed.",
+      "Linked sales and accounts systems for an apartment development, with payment plans of five or eight years.",
+    problem:
+      "Sales staff needed to know who to follow up with. Accounts staff needed to know what was agreed, what was due and what had been paid.",
+    built: [
+      "A CRM for Facebook enquiries, sales assignment and daily follow-ups",
+      "Unit inventory, custom installment plans, transactions and invoices",
+      "Balance and account reporting",
+    ],
+    result:
+      "Enquiries could be tracked through to a sale, and each contract’s payment plan could drive its invoices.",
     featured: false,
   },
 ];
 
-export const projectFilters: { label: string; categories: string[] }[] = [
-  { label: "All", categories: [] },
-  { label: "Business automation", categories: ["Business automation"] },
-  { label: "AI", categories: ["Enterprise AI", "Document AI", "Conversational AI", "Developer tools"] },
-  { label: "Cloud engineering", categories: ["Cloud engineering"] },
-  { label: "Applications", categories: ["Commerce", "SaaS"] },
-];
-
-export const stack = [...new Set(projects.flatMap((project) => project.technologies))];
+export const featuredProjects = projects.filter((project) => project.featured);
+export const moreProjects = projects.filter((project) => !project.featured);
 
 export function projectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
