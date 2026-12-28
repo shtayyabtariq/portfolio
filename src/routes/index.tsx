@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { LeadProject } from "@/components/lead-project";
+import { ProblemPicker } from "@/components/problem-picker";
+import { ProjectRow } from "@/components/project-row";
 import { Shell } from "@/components/shell";
-import { IconTile } from "@/components/marks";
-import { ProjectCard } from "@/components/project-card";
 import {
   capabilities,
   engagements,
@@ -25,151 +25,127 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  // The opening already shows the first project’s map, so lead with a different one here.
+  const lead = featuredProjects.find((project) => project.slug === "enterprise-short-links");
+  const others = featuredProjects.filter((project) => project !== lead);
+
   return (
     <Shell>
-      <section className="section hero" aria-labelledby="intro-title">
-        <div className="frame">
-          <p className="kicker">{profile.title}</p>
-          <h1 id="intro-title" className="display hero-title">
-            {profile.headline}
-          </h1>
-          <p className="lede hero-lede">{profile.intro}</p>
-          <div className="actions">
-            <Link to="/contact" className="btn btn-primary">
-              {profile.primaryAction} <ArrowUpRight size={16} aria-hidden />
-            </Link>
-            <Link to="/projects" className="btn btn-ghost">
-              {profile.secondaryAction}
-            </Link>
-          </div>
-          <p className="hero-note">
-            Available as a contractor or consultant · {profile.place} ({profile.timezone})
-          </p>
-          <dl className="stat-row">
-            {stats.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="section flush" aria-labelledby="key-skills-title">
-        <div className="frame">
-          <h2 id="key-skills-title" className="display text-4xl">
-            Four things I do best
-          </h2>
-          <div className="align-grid two mt-8">
-            {keySkills.map((item) => (
-              <Link
-                key={item.title}
-                to="/projects/$slug"
-                params={{ slug: item.slug }}
-                className="align-card"
-              >
-                <IconTile name={item.title} />
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <span className="more skill-proof">
-                  {item.proof} <ArrowUpRight size={14} aria-hidden />
-                </span>
+      <section className="hero">
+        <div className="frame hero-grid">
+          <div className="hero-text">
+            <h1>{profile.headline}</h1>
+            <p className="lede">{profile.intro}</p>
+            <div className="actions">
+              <Link to="/contact" className="btn btn-primary">
+                {profile.primaryAction}
               </Link>
-            ))}
+              <Link to="/projects" className="btn btn-ghost">
+                {profile.secondaryAction}
+              </Link>
+            </div>
+            <p className="quiet">
+              Available as a contractor or consultant, from {profile.place} ({profile.timezone}).
+            </p>
           </div>
+          <ProblemPicker />
         </div>
       </section>
 
-      <section className="section flush" aria-labelledby="work-title">
-        <div className="frame">
-          <div className="section-head">
-            <h2 id="work-title" className="display text-4xl">
-              Problems I’ve worked on
-            </h2>
-            <Link to="/projects" className="btn btn-ghost">
-              All projects <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          </div>
-          <ul className="project-grid mt-8">
-            {featuredProjects.slice(0, 4).map((project) => (
-              <li key={project.slug}>
-                <ProjectCard project={project} />
-              </li>
-            ))}
-          </ul>
+      <section className="frame" aria-label="Experience in numbers">
+        <dl className="proof">
+          {stats.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section frame" aria-labelledby="skills-title">
+        <h2 id="skills-title">Four things I do best</h2>
+        <div className="skills">
+          {keySkills.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <Link to="/projects/$slug" params={{ slug: item.slug }} className="text-link">
+                {item.proof}
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="section flush" aria-labelledby="how-title">
-        <div className="frame">
-          <h2 id="how-title" className="display text-4xl">
-            How I work with you
-          </h2>
-          <ol className="step-row mt-8">
-            {steps.map((step, index) => (
-              <li key={step.title}>
-                <span className="step-no">{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="section frame" aria-labelledby="work-title">
+        <div className="section-head">
+          <h2 id="work-title">Problems I’ve worked on</h2>
+          <Link to="/projects" className="text-link">
+            See all projects
+          </Link>
         </div>
+        {lead ? <LeadProject project={lead} /> : null}
+        <ul className="rows">
+          {others.slice(0, 3).map((project) => (
+            <li key={project.slug}>
+              <ProjectRow project={project} />
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="section flush" aria-labelledby="skills-title">
-        <div className="frame">
-          <h2 id="skills-title" className="display text-4xl">
-            What I can build
-          </h2>
-          <div className="align-grid three mt-8">
-            {capabilities.map((item) => (
-              <article key={item.title} className="align-card">
-                <IconTile name={item.title} />
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <p className="tool-line">{item.tools.join(" · ")}</p>
-              </article>
-            ))}
-          </div>
-        </div>
+      <section className="section frame" aria-labelledby="how-title">
+        <h2 id="how-title">How I work with you</h2>
+        <ol className="journey">
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="section flush" aria-labelledby="record-title">
-        <div className="frame">
-          <div className="section-head">
-            <h2 id="record-title" className="display text-4xl">
-              Recent experience
-            </h2>
-            <Link to="/experience" className="btn btn-ghost">
-              Full experience <ArrowUpRight size={16} aria-hidden />
-            </Link>
-          </div>
-          <ul className="mt-8">
-            {experience.slice(0, 3).map((item) => (
-              <li key={`${item.company}-${item.period}`} className="role">
-                <p className="when">{item.period}</p>
-                <div>
-                  <h3>{item.company}</h3>
-                  <p className="text-muted">
-                    {item.role}. {item.summary}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="section frame" aria-labelledby="tools-title">
+        <h2 id="tools-title">Tools I work with</h2>
+        <dl className="tools">
+          {capabilities.map((item) => (
+            <div key={item.title}>
+              <dt>{item.title}</dt>
+              <dd>{item.tools.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="section flush" aria-labelledby="hire-title">
+      <section className="section frame" aria-labelledby="record-title">
+        <div className="section-head">
+          <h2 id="record-title">Recent experience</h2>
+          <Link to="/experience" className="text-link">
+            See full experience
+          </Link>
+        </div>
+        <ul className="rows">
+          {experience.slice(0, 3).map((item) => (
+            <li key={`${item.company}-${item.period}`} className="row">
+              <p className="row-side">{item.period}</p>
+              <div>
+                <h3>{item.company}</h3>
+                <p className="row-highlight">{item.role}</p>
+                <p>{item.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="hire" aria-labelledby="hire-title">
         <div className="frame">
-          <h2 id="hire-title" className="display text-4xl">
-            Two ways to work together
-          </h2>
-          <div className="align-grid two mt-8">
+          <h2 id="hire-title">Two ways to work together</h2>
+          <div className="hire-grid">
             {engagements.map((item) => (
-              <article key={item.title} className="align-card">
+              <article key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.lead}</p>
                 <ul className="points">
@@ -180,8 +156,8 @@ function Home() {
               </article>
             ))}
           </div>
-          <Link to="/contact" className="btn btn-primary mt-6">
-            {profile.primaryAction} <ArrowUpRight size={16} aria-hidden />
+          <Link to="/contact" className="btn btn-primary">
+            {profile.primaryAction}
           </Link>
         </div>
       </section>

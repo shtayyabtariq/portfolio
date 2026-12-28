@@ -7,6 +7,8 @@ export function getRouter() {
   return createRouter({
     routeTree,
     rewrite: previewPathRewrite(),
+    defaultViewTransition: true,
+    scrollRestoration: true,
     defaultErrorComponent: AppErrorComponent,
   });
 }

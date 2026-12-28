@@ -13,6 +13,15 @@ export type Project = {
   built: string[];
   result: string;
   featured: boolean;
+  /** One line that sums up the case, shown in lists and the case header. */
+  highlight?: string;
+  flow?: Flow;
+};
+
+export type Flow = {
+  steps: { name: string; does: string }[];
+  /** What the system does when something is missing, unsure or wrong. */
+  safeguard: string;
 };
 
 export const profile = {
@@ -26,8 +35,12 @@ export const profile = {
   phoneHref: "tel:+923234900410",
   linkedin: "https://www.linkedin.com/in/tayyab-tariq/",
   github: "https://github.com/shtayyabtariq",
-  education: "BS Computer Science, University of the Punjab (PUCIT), 2017",
-  credential: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+  credentials: [
+    { name: "Azure AI Apps and Agents Developer Associate", from: "Microsoft Certified, AI-103" },
+    { name: "Azure AI Fundamentals", from: "Microsoft Certified, AI-900" },
+    { name: "MS Computer Science, award pending", from: "University of the Punjab (PUCIT)" },
+    { name: "BS Computer Science, 2017", from: "University of the Punjab (PUCIT)" },
+  ],
   headline: "I work with your team, find the real problem, and ship the system that fixes it.",
   intro:
     "I’m Tayyab Tariq, a Forward Deployed Engineer with nine years in production software. I build the application, data, integrations and AI a problem needs, then get it running in the tools your team already uses.",
@@ -75,6 +88,13 @@ export const keySkills = [
     proof: "A vehicle damage platform, built with client stakeholders",
     slug: "automotive-saas",
   },
+];
+
+export const problems = [
+  { ask: "We can’t see where each client stands", slug: "coaching-sales-automation" },
+  { ask: "Customers message us in two languages", slug: "bilingual-retail-assistant" },
+  { ask: "We have millions of records and can’t search them", slug: "enterprise-short-links" },
+  { ask: "The wrong documents keep getting through", slug: "application-document-checks" },
 ];
 
 export const steps = [
@@ -132,12 +152,6 @@ export const capabilities = [
     title: "Cloud and releases",
     description: "Build pipelines, containers and staged rollouts with approvals.",
     tools: ["Azure", "AWS", "AKS", "Docker", "Azure DevOps", "GitHub Actions"],
-  },
-  {
-    title: "Technical leadership",
-    description:
-      "Turning client requirements into planned work, then leading design, reviews and releases.",
-    tools: ["Discovery", "Sprint planning", "Code review", "Acceptance testing"],
   },
 ];
 
@@ -200,13 +214,15 @@ export const experience: Role[] = [
   {
     period: "June 2023 – present",
     company: "Microsoft, through Lumovy",
-    role: "Contract engineer and team lead",
+    role: "Senior Software Engineer II and team lead, contract",
     summary: "Enterprise short-link platform and web release engineering.",
     points: [
       "Lead five engineers across design, planning, code review, releases and production support.",
       "Built incremental indexing that makes about ten million link records searchable.",
-      "Built an on-demand Spark job that recovers missing analytics for selected dates.",
-      "Moved classic release pipelines to YAML and supported staged Kubernetes rollouts across four regions.",
+      "Proposed and built a Spark job that recovered about 500,000 missing analytics records across ten days.",
+      "Moved the link management app from Angular to React, and replaced stored credentials with managed identities.",
+      "Moved about 50 release pipelines to YAML and maintained staged Kubernetes rollouts across four regions.",
+      "Built a shared deployment pipeline used by 46 engineers for more than 1,000 runs.",
     ],
     current: true,
   },
@@ -219,10 +235,11 @@ export const experience: Role[] = [
     current: true,
   },
   {
-    period: "2022 – 2023",
-    company: "SolutionsLoft",
+    period: "Nov 2022 – Dec 2023",
+    company: "Solutions Loft",
     role: "Senior software engineer",
-    summary: "Vehicle damage assessment platform and background services.",
+    summary:
+      "Vehicle damage assessment platform and background services. Part-time from June 2023.",
     points: [
       "Worked with client stakeholders to turn requirements into sprint work and releases.",
       "Led web and API development, including the administration panel and single sign-on.",
@@ -231,14 +248,14 @@ export const experience: Role[] = [
     ],
   },
   {
-    period: "2022",
-    company: "Tekyard",
+    period: "May – Nov 2022",
+    company: "Tekyard Medical",
     role: "Senior software engineer",
-    summary: "Inventory and marketplace integration.",
+    summary: "Built an internal inventory application and connected eBay orders to it.",
     points: [],
   },
   {
-    period: "2021 – 2022",
+    period: "Jan 2021 – Apr 2022",
     company: "Freelance",
     role: "Software engineer",
     summary: "Commerce, property and subscription systems.",
@@ -247,20 +264,21 @@ export const experience: Role[] = [
     ],
   },
   {
-    period: "2018 – 2020",
+    period: "Sep 2018 – Dec 2020",
     company: "Octacer",
     role: "Software engineer",
     summary: "Rental platform and product features.",
     points: [
       "Built scheduled rate updates, seasonal pricing and the staff admin panel.",
       "Helped build guest checkout, identity checks and reservation tracking.",
+      "Improved bulk search with stored procedures and in-memory caching.",
     ],
   },
   {
-    period: "2017 – 2018",
+    period: "Jun 2017 – Jul 2018",
     company: "Metadort",
     role: "Unity and mobile developer",
-    summary: "Games and mobile applications, and the first complete products I shipped.",
+    summary: "Unity 3D games and mobile apps, published to the Android and iOS stores.",
     points: [],
   },
 ];
@@ -289,6 +307,18 @@ export const projects: Project[] = [
     result:
       "Deal creation was verified with a real booking, pricing rules were tested across program and discount combinations, and the contract flow passed end to end. The team can see which event caused each change to a deal.",
     featured: true,
+    highlight: "Every client in one deal, from booking to payment",
+    flow: {
+      steps: [
+        { name: "Booking", does: "A call is booked and checked for duplicates" },
+        { name: "HubSpot deal", does: "Holds the program, price and any discount" },
+        { name: "DocuSign", does: "Sends back the signature status" },
+        { name: "Stripe", does: "Updates the payment on the deal" },
+        { name: "Onboarding", does: "Starts from the same record" },
+      ],
+      safeguard:
+        "Booking, signature and payment stay separate events, so no client is welcomed or invoiced too early.",
+    },
   },
   {
     slug: "bilingual-retail-assistant",
@@ -320,6 +350,17 @@ export const projects: Project[] = [
     result:
       "The assistant was deployed with product guidance and a clear route to staff. The order mix-up became a permanent pair of test cases.",
     featured: true,
+    highlight: "Live in Arabic and English, with handoff to staff",
+    flow: {
+      steps: [
+        { name: "WhatsApp", does: "A shopper writes in Arabic or English" },
+        { name: "Intent", does: "Separates “help me order” from “where is my order?”" },
+        { name: "Product search", does: "Uses the conversation so far" },
+        { name: "Response checks", does: "Confirms claims have a source" },
+        { name: "Reply", does: "Goes back in the shopper’s language" },
+      ],
+      safeguard: "Complaints, refunds and individual decisions go to a person.",
+    },
   },
   {
     slug: "enterprise-short-links",
@@ -347,11 +388,21 @@ export const projects: Project[] = [
       "Incremental indexing for about ten million records, searchable by key and short name",
       "Redis caching for redirects, with database fallback",
       "Ownership claims and daily tenant limits, across the API and React interface",
-      "An on-demand Python and Spark job that repairs missing telemetry by date",
+      "An on-demand Python and Spark job that recovered about 500,000 missing records across ten days",
     ],
     result:
       "Editors gained search and ownership controls, and the team can recover selected dates of analytics with a repeatable job. I also ran design, planning, reviews and releases.",
     featured: true,
+    highlight: "About ten million records, searchable by key or name",
+    flow: {
+      steps: [
+        { name: "Link records", does: "About ten million, always changing" },
+        { name: "Incremental indexing", does: "Picks up each change" },
+        { name: "Azure AI Search", does: "Looks up a key or short name" },
+        { name: "Editor", does: "Finds, claims and updates the link" },
+      ],
+      safeguard: "Redirects run on their own path through Redis, and fall back to the database.",
+    },
   },
   {
     slug: "automotive-saas",
@@ -375,6 +426,17 @@ export const projects: Project[] = [
     result:
       "Organizations could manage their own work, and the machine learning team had an organized source of training data.",
     featured: true,
+    highlight: "One platform for several organizations",
+    flow: {
+      steps: [
+        { name: "Client requirements", does: "Turned into sprint work" },
+        { name: "Admin panel", does: "Orders, users and organizations" },
+        { name: "APIs", does: "Shared by the web applications" },
+        { name: "S3 storage", does: "Files organized by purpose" },
+        { name: "ML engineers", does: "Get training files they can use" },
+      ],
+      safeguard: "Single sign-on controls access across the applications.",
+    },
   },
   {
     slug: "community-lead-capture",
@@ -398,6 +460,18 @@ export const projects: Project[] = [
     result:
       "In the end-to-end test, a new enquiry appeared as a sales opportunity within five seconds. The same setup was then used for a second neighborhood.",
     featured: true,
+    highlight: "Enquiry to sales opportunity in five seconds, in testing",
+    flow: {
+      steps: [
+        { name: "Campaign page", does: "Services, address and consent" },
+        { name: "CRM workflow", does: "Tags the lead and sets its community" },
+        { name: "Opportunity", does: "Opens at the first sales stage" },
+        { name: "Routing", does: "Follows business hours" },
+        { name: "Sales team", does: "Gets the lead for its area" },
+      ],
+      safeguard:
+        "Phone number, community and campaign are settings, so nothing hidden is copied to the next page.",
+    },
   },
   {
     slug: "application-document-checks",
@@ -421,6 +495,17 @@ export const projects: Project[] = [
     result:
       "The checks went live across five upload fields and four document types. Reviewers can tell verified, overridden and skipped files apart.",
     featured: true,
+    highlight: "Live across five fields and four document types",
+    flow: {
+      steps: [
+        { name: "Upload", does: "An applicant adds a file" },
+        { name: "Text extraction", does: "Reads the document" },
+        { name: "Type check", does: "Rules and a language model compare it" },
+        { name: "Feedback", does: "Explains a problem in English or Arabic" },
+        { name: "Submit", does: "The reviewer sees each file’s status" },
+      ],
+      safeguard: "After repeated failures or a timeout, the file goes to manual review.",
+    },
   },
   {
     slug: "azure-release-engineering",
@@ -438,7 +523,7 @@ export const projects: Project[] = [
       ".NET Framework",
     ],
     summary:
-      "Moved classic pipelines to YAML and supported staged Kubernetes releases across four regions.",
+      "Moved about 50 classic pipelines to YAML and supported staged Kubernetes releases across four regions.",
     problem:
       "One shared component can break several sites at once. Teams needed to know what was in each release and when it was safe to move to the next region.",
     built: [

@@ -1,10 +1,10 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
+import { NotFound } from "@/components/not-found";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { profile } from "@/data/profile";
 import appCss from "../styles.css?url";
 
-const themeBoot = `try{var t=localStorage.getItem("tt-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+const themeBoot = `var r=document.documentElement,t;try{t=localStorage.getItem("tt-theme")}catch(e){}r.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -16,21 +16,16 @@ export const Route = createRootRoute({
         name: "description",
         content: profile.metaDescription,
       },
-      { name: "theme-color", content: "#0e1422" },
+      { name: "theme-color", content: "#0f1b31" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap",
-      },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
   }),
+  notFoundComponent: NotFound,
   component: () => (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -39,9 +34,7 @@ export const Route = createRootRoute({
       </head>
       <body>
         <PreviewHostBridge />
-        <AuthProvider>
-          <Outlet />
-        </AuthProvider>
+        <Outlet />
         <Scripts />
       </body>
     </html>

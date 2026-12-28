@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Github, Linkedin, Menu, MessageCircle, X } from "lucide-react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Mark } from "@/components/marks";
-import { ScrollProgress } from "@/components/motion";
 import { profile } from "@/data/profile";
 
 const links = [
@@ -20,6 +19,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [away, setAway] = useState(false);
   const [solid, setSolid] = useState(false);
   const last = useRef(0);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,6 +33,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <div className="site">
       <a href="#content" className="skip">
@@ -41,7 +53,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <header
         className={`nav ${solid || open ? "is-solid" : ""} ${away && !open ? "is-away" : ""} ${open ? "is-open" : ""}`}
       >
-        <ScrollProgress />
         <div className="frame nav-row">
           <Link to="/" className="mark" onClick={() => setOpen(false)}>
             Tayyab Tariq
@@ -51,7 +62,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
               const active = link.to === "/" ? pathname === "/" : pathname.startsWith(link.to);
               return (
                 <Link key={link.to} to={link.to} aria-current={active ? "page" : undefined}>
-                  <Mark name={link.label} size={16} />
                   {link.label}
                 </Link>
               );
@@ -77,11 +87,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Github size={18} aria-hidden />
             </a>
             <Link to="/contact" className="talk" aria-label="Let's talk">
-              <MessageCircle size={16} aria-hidden />
               <span>Let’s talk</span>
             </Link>
             <ThemeToggle />
             <button
+              ref={menuButton}
               type="button"
               className="icon-btn menu-btn"
               aria-expanded={open}
@@ -124,16 +134,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <footer className="foot">
         <div className="frame foot-row">
           <p>
-            {profile.fullName} · {profile.title} · {profile.place}
+            {profile.fullName}
+            <br />
+            {profile.title}, {profile.place}
           </p>
           <p className="foot-links">
+            <a href={`mailto:${profile.email}`}>Email</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin size={16} aria-hidden /> LinkedIn
+              LinkedIn
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
-              <Github size={16} aria-hidden /> GitHub
+              GitHub
             </a>
-            <a href={`mailto:${profile.email}`}>Email</a>
           </p>
         </div>
       </footer>
