@@ -1,10 +1,8 @@
-# Muhammad Tayyab Tariq
+# Tayyab Tariq
 
-React portfolio. Editorial layout, light and dark themes, and case notes taken from the CV.
+Portfolio for Muhammad Tayyab Tariq. Full-stack engineer, available as a contractor or a consultant.
 
 ```bash
 npm install
 npm run dev
 ```
-
-Pages: Home, Experience, Projects, three project notes (aka.ms, Microsoft Store, Shopimo), About, Contact.
