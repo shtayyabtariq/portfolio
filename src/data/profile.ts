@@ -57,7 +57,7 @@ export const keySkills = [
   {
     title: "AI Dev Factory",
     description:
-      "I set up AI agents inside a team’s development process to plan, write, review and test code, with checks at each step and a person approving the merge.",
+      "I design and build AI agent workflows that plan, write, review and test code, with checks at each step and a person approving the merge.",
     proof: "An AI code reviewer, built and deployed",
     slug: "pull-request-reviewer",
   },
