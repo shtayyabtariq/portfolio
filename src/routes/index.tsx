@@ -7,6 +7,7 @@ import { LogoWall } from "@/components/logo-wall";
 import { ProjectRow } from "@/components/project-row";
 import { Shell } from "@/components/shell";
 import { StackPanel } from "@/components/stack-panel";
+import { TechIcon } from "@/components/tech-icon";
 import {
   about,
   aiEngineering,
@@ -154,14 +155,22 @@ function Home() {
       <section className="section frame" aria-labelledby="stack-title">
         <p className="kicker">// stack</p>
         <h2 id="stack-title">The stack I deliver on</h2>
-        <dl className="tools reveal">
+        <div className="stack-list reveal">
           {capabilities.map((item) => (
-            <div key={item.title}>
-              <dt>{item.title}</dt>
-              <dd>{item.tools.join(", ")}</dd>
+            <div className="stack-cat" key={item.title}>
+              <h3>{item.title}</h3>
+              <p className="quiet">{item.description}</p>
+              <ul className="tool-chips" aria-label={item.title}>
+                {item.tools.map((tool) => (
+                  <li className="tool-chip" key={tool}>
+                    <TechIcon name={tool} size={16} />
+                    <span>{tool}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
       <section id="experience" className="section frame" aria-labelledby="experience-title">
