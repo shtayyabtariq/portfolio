@@ -314,7 +314,6 @@
 /* Shared pieces */
 .section {
   padding-top: 6rem;
-  border-top: 1px solid var(--line);
 }
 .page {
   padding-block: 8rem 6rem;
