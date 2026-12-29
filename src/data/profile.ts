@@ -27,6 +27,9 @@ export type Flow = {
 export const profile = {
   name: "Tayyab Tariq",
   fullName: "Muhammad Tayyab Tariq",
+  // TODO: set this to your real deployed domain — used for canonical URL,
+  // OpenGraph/Twitter share links, sitemap host, and JSON-LD.
+  siteUrl: "https://tayyabtariq.com",
   place: "Lahore, Pakistan",
   timezone: "UTC+5",
   title: "Forward Deployed Engineer",

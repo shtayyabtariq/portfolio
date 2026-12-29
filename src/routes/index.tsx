@@ -31,6 +31,7 @@ export const Route = createFileRoute("/")({
       { title: "Tayyab Tariq — Forward Deployed Engineer" },
       { name: "description", content: profile.metaDescription },
     ],
+    links: [{ rel: "canonical", href: profile.siteUrl }],
   }),
   component: Home,
 });
