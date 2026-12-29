@@ -3,6 +3,7 @@
 
 @theme inline {
   --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
 }
 
 /*
@@ -11,21 +12,33 @@
  * styles below only ever read the semantic names. Dark is the default theme.
  */
 :root {
-  /* Navy surfaces */
-  --bg: #0f1b31;
-  --panel: #172743;
-  --panel-2: #1f3356;
-  --line: #34486b;
+  /* Surfaces — deep space navy */
+  --bg: #0b1220;
+  --panel: #111a2e;
+  --panel-2: #18233c;
+  --line: #273350;
+  --glass: rgba(17, 26, 46, 0.68);
+  --glass-line: rgba(167, 139, 250, 0.22);
   /* Ink */
   --text: #f2f5fa;
-  --text-2: #b9c5d8;
-  --text-3: #8a9ab4;
-  /* Brass accent */
-  --brass: #dcb378;
-  --brass-hover: #e6c48f;
-  --on-brass: #14213a;
+  --text-2: #b4c0d8;
+  --text-3: #8a97b2;
+  /* Accent — violet (kept as --brass so existing rules inherit the new hue) */
+  --brass: #a78bfa;
+  --brass-hover: #c4b5fd;
+  --on-brass: #0b1220;
+  --accent-2: #22d3ee;
+  /* Gradients + glow */
+  --grad: linear-gradient(135deg, #a78bfa 0%, #6366f1 48%, #22d3ee 100%);
+  --grad-btn: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+  --grad-text: linear-gradient(120deg, #ffffff 0%, #c4b5fd 52%, #67e8f9 100%);
+  --glow: 0 0 0 1px rgba(167, 139, 250, 0.22), 0 14px 44px -14px rgba(124, 108, 255, 0.5);
+  /* Aurora blobs + tech grid */
+  --aurora-1: rgba(124, 108, 255, 0.28);
+  --aurora-2: rgba(34, 211, 238, 0.2);
+  --grid-line: rgba(167, 139, 250, 0.07);
   /* Signal */
-  --positive: #4ade80;
+  --positive: #34d399;
   /* Radius scale */
   --r-sm: 6px;
   --r-md: 10px;
@@ -40,27 +53,10 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
-  /* Elevation — faint on navy, carried mostly by the border */
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  /* Elevation */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 50px -24px rgba(0, 0, 0, 0.75);
   color-scheme: dark;
 }
-:root[data-theme="light"] {
-  --bg: #eff3f8;
-  --panel: #ffffff;
-  --panel-2: #e4ebf4;
-  --line: #bccadd;
-  --text: #14213a;
-  --text-2: #465672;
-  --text-3: #5c6a82;
-  /* Punchier brass so the metallic identity survives in light mode (AA on bg + white) */
-  --brass: #926119;
-  --brass-hover: #7d540f;
-  --on-brass: #ffffff;
-  --positive: #15803d;
-  --shadow-card: 0 1px 2px rgba(20, 33, 58, 0.06), 0 12px 28px -14px rgba(20, 33, 58, 0.18);
-  color-scheme: light;
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -85,6 +81,46 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+  /* Ambient aurora — sits behind all content */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 38% at 16% 10%, var(--aurora-1), transparent 70%),
+      radial-gradient(34% 34% at 88% 18%, var(--aurora-2), transparent 70%),
+      radial-gradient(44% 44% at 72% 88%, var(--aurora-1), transparent 72%);
+    filter: blur(28px);
+  }
+  /* Tech grid — faint engineering blueprint, fades out down the page */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(130% 80% at 50% 0%, #000 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(130% 80% at 50% 0%, #000 0%, transparent 72%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      animation: aurora-drift 26s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes aurora-drift {
+    from {
+      transform: translate3d(-3%, -2%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(4%, 3%, 0) scale(1.12);
+    }
+  }
   h1,
   h2,
   h3 {
@@ -97,6 +133,18 @@
     max-width: 20ch;
     font-size: clamp(2.25rem, 5vw, 3.6rem);
     line-height: 1.06;
+  }
+  /* AI gradient headline (guarded so unsupported browsers keep solid text) */
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    h1 {
+      background-image: var(--grad-text);
+      background-size: 240% auto;
+      background-position: 0% center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
   }
   h2 {
     font-size: clamp(1.65rem, 3vw, 2.2rem);
@@ -208,6 +256,9 @@
 .icon-btn:hover {
   color: var(--brass);
 }
+.wa-btn:hover {
+  color: #25d366;
+}
 .talk {
   display: inline-flex;
   align-items: center;
@@ -215,10 +266,13 @@
   margin-inline: 0.35rem;
   padding: 0 1rem;
   border-radius: 6px;
-  background: var(--brass);
-  color: var(--on-brass);
+  background-image: var(--grad-btn);
+  color: #fff;
   font-weight: 600;
   white-space: nowrap;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 .nav-mobile {
   display: flex;
@@ -276,6 +330,20 @@
   color: var(--text-2);
   font-size: 0.95rem;
 }
+/* Monospace engineering accents */
+.kicker {
+  margin-bottom: 0.85rem;
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+.availability,
+.chip,
+.logos-label,
+.skill-group h3 {
+  font-family: var(--font-mono);
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -293,12 +361,17 @@
   font-weight: 600;
 }
 .btn-primary {
-  background: var(--brass);
-  color: var(--on-brass);
+  background-image: var(--grad-btn);
+  color: #fff;
+  box-shadow: var(--glow);
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
 }
 .btn-primary:hover,
 .talk:hover {
-  background: color-mix(in srgb, var(--brass) 86%, var(--text));
+  filter: brightness(1.1) saturate(1.05);
+  transform: translateY(-1px);
 }
 .btn-ghost {
   border-color: var(--line);
@@ -435,7 +508,7 @@
 /* Numbers — carded so the strongest proof reads at a glance */
 .proof {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-4);
   margin-top: var(--space-12);
 }
@@ -445,10 +518,19 @@
   justify-content: flex-end;
   gap: 0.4rem;
   padding: var(--space-6) var(--space-6) 1.4rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-md);
-  background: var(--panel);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.proof div:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glow);
 }
 .proof dd {
   font-size: clamp(1.9rem, 4.5vw, 2.6rem);
@@ -456,7 +538,11 @@
   font-stretch: 112%;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  color: var(--brass);
+  background-image: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 .proof dt {
   color: var(--text-2);
@@ -493,7 +579,7 @@
   margin-top: var(--space-12);
 }
 .logos-label {
-  color: var(--text-3);
+  color: var(--text-2);
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -523,6 +609,34 @@
   font-weight: 600;
   font-stretch: 112%;
   letter-spacing: -0.01em;
+}
+.logo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--glass-line);
+  background: color-mix(in srgb, var(--brass) 15%, transparent);
+  color: var(--brass);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.logo-mark-brand {
+  background: #fff;
+  border-color: var(--line);
+  overflow: hidden;
+}
+.logo-mark-brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Chip — formalizes the old inline "Team project" tag */
@@ -561,18 +675,55 @@
 .hero-text .logos {
   margin-top: 2.25rem;
 }
-.skills-panel {
+/* Hero stack panel (glass, with brand icons) */
+.stack-panel {
   align-self: start;
   padding: 1.75rem;
-  border-radius: var(--r-md);
-  background: var(--panel);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-lg);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glow);
 }
-.skills-panel h2 {
-  font-size: 1.25rem;
+.stack-panel h2 {
+  font-size: 1.35rem;
 }
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.stack-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--panel) 55%, transparent);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+.stack-item:hover {
+  border-color: color-mix(in srgb, var(--brass) 50%, var(--line));
+  color: var(--text);
+  transform: translateY(-2px);
+}
+.stack-item svg {
+  flex: none;
+}
+
+/* Skills (categorized) */
 .skill-groups {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem 2.5rem;
   margin-top: 1.4rem;
 }
 .skill-group h3 {
@@ -602,6 +753,80 @@
   background: var(--panel);
 }
 
+/* Hobbies carousel */
+.carousel {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.hobby-card {
+  position: relative;
+  flex: 0 0 80%;
+  max-width: 360px;
+  aspect-ratio: 4 / 3;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-md);
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--brass) 22%, var(--panel)),
+    var(--panel-2)
+  );
+}
+.hobby-card img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hobby-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--brass) 55%, transparent);
+}
+.hobby-icon svg {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.hobby-card figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 0.1rem;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(to top, rgba(5, 8, 16, 0.9), transparent);
+}
+.hobby-card figcaption strong {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.hobby-card figcaption span {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+@media (min-width: 640px) {
+  .hobby-card {
+    flex-basis: 46%;
+  }
+}
+@media (min-width: 900px) {
+  .hobby-card {
+    flex-basis: 30%;
+  }
+}
+
 /* AI engineering spotlight */
 .ai-grid {
   display: grid;
@@ -615,17 +840,22 @@
   gap: 0.6rem;
   height: 100%;
   padding: var(--space-6);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
   border-radius: var(--r-md);
-  background: var(--panel);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
   color: var(--text);
   transition:
     border-color 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .ai-card:hover {
   border-color: color-mix(in srgb, var(--brass) 55%, var(--line));
+  transform: translateY(-4px);
+  box-shadow: var(--glow);
 }
 .ai-card h3 {
   font-size: 1.2rem;
@@ -938,6 +1168,12 @@
   .ai-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+  .proof {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skill-groups-wide {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .row {
     grid-template-columns: 12rem 1fr;
   }
@@ -969,6 +1205,9 @@
   .about-head {
     grid-template-columns: 1fr 16rem;
     gap: var(--space-16);
+  }
+  .skill-groups-wide {
+    grid-template-columns: repeat(3, 1fr);
   }
   .journey {
     grid-template-columns: repeat(5, 1fr);
@@ -1043,23 +1282,75 @@
   }
 }
 /*
- * Scroll reveal — progressive enhancement only. The initial opacity:0 is set
- * exclusively inside @supports + no-preference, so any browser that lacks
- * animation-timeline (or has reduced motion on) always renders content fully.
+ * Scroll reveal — JS-driven (IntersectionObserver adds .is-in). The hidden
+ * initial state only applies under .anim-ready, which the boot script adds to
+ * <html> at first paint ONLY when reduced motion is off. So reduced-motion and
+ * any no-JS path always render content fully.
  */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
-  }
+.anim-ready .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@keyframes reveal-up {
+.anim-ready .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero intro — staggered fade-up on load (h1 handled separately so its
+   gradient can keep flowing) */
+.anim-ready .hero-text > *:not(h1),
+.anim-ready .hero .stack-panel {
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-ready .hero-text > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.anim-ready .hero-text > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.anim-ready .hero-text > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.anim-ready .hero-text > *:nth-child(5) {
+  animation-delay: 0.24s;
+}
+.anim-ready .hero-text > *:nth-child(6) {
+  animation-delay: 0.3s;
+}
+.anim-ready .hero .stack-panel {
+  animation-delay: 0.22s;
+}
+@keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: translateY(18px);
+  }
+}
+
+/* AI type animation — the headline's gradient drifts across the text */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    h1 {
+      animation: text-flow 9s ease-in-out infinite alternate;
+    }
+    .anim-ready .hero-text h1 {
+      animation:
+        hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+        text-flow 9s ease-in-out 0.7s infinite alternate;
+    }
+  }
+  .btn-primary,
+  .talk {
+    background-size: 180% auto;
+    animation: text-flow 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes text-flow {
+  to {
+    background-position: 100% center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

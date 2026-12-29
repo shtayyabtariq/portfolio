@@ -33,6 +33,7 @@ export const profile = {
   email: "shtayyabtariq@gmail.com",
   phone: "+92 323 4900410",
   phoneHref: "tel:+923234900410",
+  whatsapp: "https://wa.me/923234900410",
   linkedin: "https://www.linkedin.com/in/tayyab-tariq/",
   github: "https://github.com/shtayyabtariq",
   credentials: [
@@ -84,11 +85,12 @@ export const stats = [
  * the alt text. Keep this list honest — only teams actually delivered for.
  */
 export const clients: { name: string; src?: string; note?: string }[] = [
+  // Microsoft uses the built-in four-square mark; the rest use fetched logos.
   { name: "Microsoft", note: "through Lumovy" },
-  { name: "Solutions Loft" },
-  { name: "Octacer" },
-  { name: "Tekyard Medical" },
-  { name: "Metadort" },
+  { name: "Solutions Loft", src: "/logos/solutions-loft.png" },
+  { name: "Octacer", src: "/logos/octacer.png" },
+  { name: "Tekyard Medical", src: "/logos/tekyard.png" },
+  { name: "Metadort", src: "/logos/metadort.png" },
 ];
 
 /**
@@ -158,6 +160,17 @@ export const problems = [
   { ask: "Customers message us in two languages", slug: "bilingual-retail-assistant" },
   { ask: "We have millions of records and can’t search them", slug: "enterprise-short-links" },
   { ask: "The wrong documents keep getting through", slug: "application-document-checks" },
+];
+
+/**
+ * Hobbies carousel. Drop a photo at each `img` path (public/hobbies/…) to
+ * replace the placeholder tile; missing images fall back gracefully.
+ */
+export const hobbies: { title: string; blurb: string; img: string; icon: "game" | "cricket" }[] = [
+  { title: "Cricket", blurb: "Weekend tape-ball matches", img: "/hobbies/cricket.jpg", icon: "cricket" },
+  { title: "Tekken 8", blurb: "PlayStation", img: "/hobbies/tekken.jpg", icon: "game" },
+  { title: "GTA 6", blurb: "PlayStation", img: "/hobbies/gta.jpg", icon: "game" },
+  { title: "PlayStation", blurb: "When the build is green", img: "/hobbies/playstation.jpg", icon: "game" },
 ];
 
 export const steps = [

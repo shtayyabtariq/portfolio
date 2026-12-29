@@ -28,7 +28,7 @@ function StudyPage() {
   return (
     <Shell>
       <article className="page frame">
-        <Link to="/projects" className="back">
+        <Link to="/" hash="work" className="back">
           <ArrowLeft size={18} aria-hidden /> All projects
         </Link>
         <h1>{project.title}</h1>
@@ -88,7 +88,7 @@ function StudyPage() {
             <span>Next project</span>
             <strong>{next.title}</strong>
           </Link>
-          <Link to="/contact" className="btn btn-primary">
+          <Link to="/" hash="contact" className="btn btn-primary">
             {profile.primaryAction}
           </Link>
         </div>

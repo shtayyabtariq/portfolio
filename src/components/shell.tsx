@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Github, Linkedin, Menu, X } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Mark } from "@/components/marks";
+import { Mark, WhatsAppIcon } from "@/components/marks";
 import { profile } from "@/data/profile";
 
+// One-page site: every nav item scrolls to a section on "/".
 const links = [
   { to: "/", label: "Home" },
-  { to: "/projects", label: "Work" },
-  // Anchor to the homepage AI-engineering section (works from any page).
   { to: "/", hash: "ai", label: "AI" },
-  { to: "/experience", label: "Experience" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", hash: "work", label: "Work" },
+  { to: "/", hash: "experience", label: "Experience" },
+  { to: "/", hash: "about", label: "About" },
+  { to: "/", hash: "contact", label: "Contact" },
 ] as const;
 
 /**
@@ -27,12 +26,44 @@ function activeOptionsFor(to: string, hash?: string) {
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
+  const hash = useRouterState({ select: (state) => state.location.hash });
   const [open, setOpen] = useState(false);
   const [away, setAway] = useState(false);
   const [solid, setSolid] = useState(false);
   const last = useRef(0);
   const menuButton = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  // Anchor nav on a one-page SPA: pushState changes the hash but doesn't
+  // trigger the browser's native scroll, so do it ourselves.
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash);
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() =>
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }),
+    );
+  }, [hash]);
+
+  // Scroll-reveal: add .is-in as elements enter. Gated by .anim-ready so it is
+  // a no-op under reduced motion (elements already render fully visible).
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("anim-ready")) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    document.querySelectorAll(".reveal:not(.is-in)").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -109,6 +140,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </nav>
           <div className="nav-tools">
             <a
+              className="icon-btn wa-btn"
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat on WhatsApp"
+            >
+              <WhatsAppIcon size={19} />
+            </a>
+            <a
               className="icon-btn desk-only"
               href={profile.linkedin}
               target="_blank"
@@ -126,10 +166,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               <Github size={18} aria-hidden />
             </a>
-            <Link to="/contact" className="talk" aria-label="Let's talk">
+            <Link to="/" hash="contact" className="talk" aria-label="Let's talk">
               <span>Let’s talk</span>
             </Link>
-            <ThemeToggle />
             <button
               ref={menuButton}
               type="button"
@@ -160,6 +199,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              <WhatsAppIcon size={18} />
+              WhatsApp
+            </a>
             <a
               href={profile.linkedin}
               target="_blank"

@@ -4,7 +4,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { profile } from "@/data/profile";
 import appCss from "../styles.css?url";
 
-const themeBoot = `var r=document.documentElement,t;try{t=localStorage.getItem("tt-theme")}catch(e){}r.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"`;
+const themeBoot = `var r=document.documentElement;r.dataset.theme="dark";try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("anim-ready")}catch(e){}`;
 
 // Person schema — cheap SEO/knowledge-graph signal for a name-based consulting site.
 const personLd = JSON.stringify({
