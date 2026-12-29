@@ -1,0 +1,29 @@
+{
+  "usage": "Feed each 'prompt' to any image generator (ChatGPT/DALL·E, Gemini, Copilot Designer, Midjourney, etc.). Save the result to the matching 'file' path. The carousel will pick it up automatically.",
+  "global_style": "Dark, cinematic, modern AI-tech aesthetic. Deep navy background (#0b1220), violet-to-cyan gradient lighting (#a78bfa to #22d3ee), soft glow and bokeh, faint tech grid, glassmorphism accents. High detail, premium 3D-render or cinematic-photo look. No text, no logos, no watermarks, no real recognizable faces.",
+  "aspect_ratio": "4:3",
+  "recommended_size": "1600x1200",
+  "negative_prompt": "text, watermark, logo, brand names, trademarked characters, real recognizable faces, deformed hands, extra limbs, low quality, jpeg artifacts",
+  "images": [
+    {
+      "file": "public/hobbies/cricket.jpg",
+      "title": "Cricket",
+      "prompt": "Cinematic cricket scene at dusk: a lone batsman silhouette playing a cover drive on a floodlit pitch, the ball frozen in motion, dramatic stadium floodlights, deep navy sky, violet-to-cyan rim lighting and atmospheric haze, shallow depth of field, premium sports photography, 4:3."
+    },
+    {
+      "file": "public/hobbies/tekken.jpg",
+      "title": "Tekken 8 (fighting-game vibe)",
+      "prompt": "Dynamic fighting-game-inspired scene: two stylized martial-artist silhouettes mid-combat in a futuristic neon arena, energy sparks and impact burst, dramatic violet and cyan lighting, dark atmospheric background, strong rim light, cinematic 3D render, e-sports energy. Generic original characters only, no recognizable characters or logos. 4:3."
+    },
+    {
+      "file": "public/hobbies/gta.jpg",
+      "title": "GTA 6 (open-world night-city vibe)",
+      "prompt": "Cinematic open-world game vibe: a sleek sports car on a rain-slicked neon city street at night, wet reflections, towering skyscrapers, violet and cyan neon glow, moody atmosphere, subtle motion blur, dramatic cinematic render. No logos, no brand names, original scene. 4:3."
+    },
+    {
+      "file": "public/hobbies/playstation.jpg",
+      "title": "PlayStation gaming",
+      "prompt": "Modern gaming setup at night: a sleek wireless game controller resting on a dark desk, ambient violet-to-cyan RGB glow, a glowing console and ultrawide monitor as soft bokeh in the background, moody cinematic lighting, premium product photography. Generic unbranded hardware, no logos. 4:3."
+    }
+  ]
+}
