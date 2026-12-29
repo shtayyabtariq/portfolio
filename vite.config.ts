@@ -166,7 +166,13 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
+    // Prerender every route to static HTML (content + per-route meta in the
+    // markup for SEO/social crawlers). The client still hydrates and does
+    // instant client-side navigation — same SPA feel, better crawlability.
+    tanstackStart({
+      prerender: { enabled: true, crawlLinks: true },
+      sitemap: { host: "https://tayyabtariq.com" },
+    }),
     ...(command === "build" || isPreview
       ? [
           nitro({

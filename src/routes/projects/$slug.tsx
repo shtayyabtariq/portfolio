@@ -8,11 +8,15 @@ import { profile, projectBySlug, projects } from "@/data/profile";
 export const Route = createFileRoute("/projects/$slug")({
   head: ({ params }) => {
     const project = projectBySlug(params.slug);
+    const title = project ? `${project.title} · Tayyab Tariq` : "Project not found · Tayyab Tariq";
+    const description = project?.summary ?? "Case study by Tayyab Tariq.";
+    const url = `${profile.siteUrl}/projects/${params.slug}`;
     return {
       meta: [
-        { title: project ? `${project.title} · Tayyab Tariq` : "Project not found · Tayyab Tariq" },
-        { name: "description", content: project?.summary ?? "Case study by Tayyab Tariq." },
+        { title },
+        { name: "description", content: description },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: StudyPage,
@@ -28,7 +32,7 @@ function StudyPage() {
   return (
     <Shell>
       <article className="page frame">
-        <Link to="/projects" className="back">
+        <Link to="/" hash="work" className="back">
           <ArrowLeft size={18} aria-hidden /> All projects
         </Link>
         <h1>{project.title}</h1>
@@ -88,7 +92,7 @@ function StudyPage() {
             <span>Next project</span>
             <strong>{next.title}</strong>
           </Link>
-          <Link to="/contact" className="btn btn-primary">
+          <Link to="/" hash="contact" className="btn btn-primary">
             {profile.primaryAction}
           </Link>
         </div>
