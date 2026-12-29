@@ -1362,6 +1362,69 @@
   transform: none;
 }
 
+/* Process timeline: reveal each step in sequence (not as one block) */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-ready .journey.reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .anim-ready .journey.reveal li {
+    opacity: 0;
+  }
+  .anim-ready .journey.reveal li::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .anim-ready .journey.reveal.is-in li {
+    animation: step-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .anim-ready .journey.reveal.is-in li::after {
+    animation: line-grow 0.4s ease-out forwards;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(1)::after {
+    animation-delay: 0.3s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(2)::after {
+    animation-delay: 0.6s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(3) {
+    animation-delay: 0.65s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(3)::after {
+    animation-delay: 0.9s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(4) {
+    animation-delay: 0.95s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(4)::after {
+    animation-delay: 1.2s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(5) {
+    animation-delay: 1.25s;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes line-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Hero intro — staggered fade-up on load (h1 handled separately so its
    gradient can keep flowing) */
 .anim-ready .hero-text > *:not(h1),
