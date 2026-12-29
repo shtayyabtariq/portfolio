@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Github, Linkedin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/marks";
 import { profile } from "@/data/profile";
 
 /** Contact block, used as a section on the one-page home. */
@@ -41,22 +42,41 @@ export function ContactSection() {
           </p>
           <ul>
             <li>
-              <a href={profile.whatsapp} target="_blank" rel="noreferrer" className="text-link">
+              <a
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link icon-link"
+              >
+                <WhatsAppIcon size={16} />
                 Chat on WhatsApp
               </a>
             </li>
             <li>
-              <a href={profile.phoneHref} className="text-link">
+              <a href={profile.phoneHref} className="text-link icon-link">
+                <Phone size={16} aria-hidden />
                 Call {profile.phone}
               </a>
             </li>
             <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-link">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link icon-link"
+              >
+                <Linkedin size={16} aria-hidden />
                 LinkedIn
               </a>
             </li>
             <li>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="text-link">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link icon-link"
+              >
+                <Github size={16} aria-hidden />
                 GitHub
               </a>
             </li>

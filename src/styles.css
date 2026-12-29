@@ -303,6 +303,7 @@
 .foot-links a {
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 2.75rem;
   color: var(--text);
 }
@@ -390,6 +391,11 @@
 }
 .text-link:hover {
   text-decoration-thickness: 2px;
+}
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .section-head {
   display: flex;

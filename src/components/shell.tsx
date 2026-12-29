@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Github, Linkedin, Menu, X } from "lucide-react";
+import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import { Mark, WhatsAppIcon } from "@/components/marks";
 import { profile } from "@/data/profile";
 
@@ -228,11 +228,20 @@ export function Shell({ children }: { children: React.ReactNode }) {
             {profile.title}, {profile.place}
           </p>
           <p className="foot-links">
-            <a href={`mailto:${profile.email}`}>Email</a>
+            <a href={`mailto:${profile.email}`}>
+              <Mail size={16} aria-hidden />
+              Email
+            </a>
+            <a href={profile.whatsapp} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={16} />
+              WhatsApp
+            </a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              <Linkedin size={16} aria-hidden />
               LinkedIn
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
+              <Github size={16} aria-hidden />
               GitHub
             </a>
           </p>
