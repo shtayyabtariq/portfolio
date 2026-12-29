@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
+import { Download, Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import { Mark, WhatsAppIcon } from "@/components/marks";
 import { profile } from "@/data/profile";
 
@@ -166,6 +166,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
             >
               <Github size={18} aria-hidden />
             </a>
+            <a
+              className="icon-btn desk-only"
+              href={profile.resume}
+              download
+              title="Download résumé"
+              aria-label="Download résumé"
+            >
+              <Download size={18} aria-hidden />
+            </a>
             <Link to="/" hash="contact" className="talk" aria-label="Let's talk">
               <span>Let’s talk</span>
             </Link>
@@ -215,6 +224,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
               onClick={() => setOpen(false)}
             >
               LinkedIn
+            </a>
+            <a href={profile.resume} download onClick={() => setOpen(false)}>
+              <Download size={18} aria-hidden />
+              Download résumé
             </a>
           </nav>
         ) : null}

@@ -1188,6 +1188,11 @@
   font-size: 1.1rem;
   overflow-wrap: anywhere;
 }
+.direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 .direct ul {
   margin-block: 0.5rem 0.75rem;
 }
@@ -1408,6 +1413,25 @@
   .anim-ready .journey.reveal.is-in li:nth-child(5) {
     animation-delay: 1.25s;
   }
+  /* After the entrance, an "active step" highlight loops through 1 -> 5 */
+  .anim-ready .journey.reveal.is-in li::before {
+    animation: step-active 5s ease-in-out infinite;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(1)::before {
+    animation-delay: 1.4s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(2)::before {
+    animation-delay: 2.4s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(3)::before {
+    animation-delay: 3.4s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(4)::before {
+    animation-delay: 4.4s;
+  }
+  .anim-ready .journey.reveal.is-in li:nth-child(5)::before {
+    animation-delay: 5.4s;
+  }
 }
 @keyframes step-in {
   from {
@@ -1422,6 +1446,20 @@
 @keyframes line-grow {
   to {
     transform: scaleX(1);
+  }
+}
+@keyframes step-active {
+  0%,
+  20%,
+  100% {
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: none;
+  }
+  8% {
+    background: var(--brass);
+    color: var(--on-brass);
+    box-shadow: 0 0 18px -1px color-mix(in srgb, var(--brass) 70%, transparent);
   }
 }
 

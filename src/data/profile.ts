@@ -39,6 +39,7 @@ export const profile = {
   whatsapp: "https://wa.me/923234900410",
   linkedin: "https://www.linkedin.com/in/tayyab-tariq/",
   github: "https://github.com/shtayyabtariq",
+  resume: "/resume.pdf",
   credentials: [
     { name: "Azure AI Apps and Agents Developer Associate", from: "Microsoft Certified, AI-103" },
     { name: "Azure AI Fundamentals", from: "Microsoft Certified, AI-900" },

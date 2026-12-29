@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, Github, Linkedin, Phone } from "lucide-react";
+import { Check, Copy, Download, Github, Linkedin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/marks";
 import { profile } from "@/data/profile";
 
@@ -31,10 +31,16 @@ export function ContactSection() {
           <a href={`mailto:${profile.email}`} className="direct-email">
             {profile.email}
           </a>
-          <button type="button" className="btn btn-primary" onClick={copyEmail}>
-            {copied === "done" ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
-            {copied === "done" ? "Email copied" : "Copy email"}
-          </button>
+          <div className="direct-actions">
+            <button type="button" className="btn btn-primary" onClick={copyEmail}>
+              {copied === "done" ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />}
+              {copied === "done" ? "Email copied" : "Copy email"}
+            </button>
+            <a href={profile.resume} download className="btn btn-ghost">
+              <Download size={18} aria-hidden />
+              Download résumé
+            </a>
+          </div>
           <p role="status" className="quiet">
             {copied === "failed"
               ? "Copying is blocked here. Select the address above instead."
